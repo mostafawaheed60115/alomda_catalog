@@ -2,6 +2,7 @@ import { Icon } from './Icons';
 import { Btn3D, Tilt } from './ui3d';
 import { CONTACT, telLink } from '../config/store';
 import { focusSearch } from '../search/focus.js';
+import HeroVideo from './HeroVideo';
 
 const Stat = ({ value, label }) => (
   <div className="rounded-xl bg-paper/10 px-4 py-3 text-center ring-1 ring-paper/25">
@@ -12,7 +13,8 @@ const Stat = ({ value, label }) => (
 
 /**
  * Dark hero: a clear headline, one primary action (browse, gold), two secondary ones
- * (call, search) and an interactive 3D pillar stage on the other side.
+ * (call, search) and the owner's video as the main visual.
+ * Mobile order: text, buttons, video, stats. Desktop: text and stats left, video right.
  */
 export default function Hero({ categoryCount, productCount, featured, onOpen }) {
   const img = featured?.images[0];
@@ -23,8 +25,8 @@ export default function Hero({ categoryCount, productCount, featured, onOpen }) 
       <div aria-hidden="true" className="absolute -top-40 end-[-8rem] size-[30rem] rounded-full bg-royal/50 blur-3xl" />
       <div aria-hidden="true" className="absolute -bottom-32 start-[-6rem] size-[24rem] rounded-full bg-gold/10 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 md:grid-cols-2 md:py-24">
-        <div>
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-12 pt-8 md:grid-cols-2 md:grid-rows-[auto_1fr] md:items-center md:gap-x-12 md:py-20">
+        <div className="md:col-start-1 md:row-start-1">
           <span className="eyebrow eyebrow-gold">كتالوج المنتجات</span>
           <h1 className="text-5xl font-bold leading-tight sm:text-6xl">{CONTACT.name}</h1>
           <p className="mt-2 text-2xl font-semibold text-silver">{CONTACT.tagline}</p>
@@ -45,40 +47,45 @@ export default function Hero({ categoryCount, productCount, featured, onOpen }) 
               <Icon name="search" className="size-4" /> بحث
             </button>
           </div>
+        </div>
 
-          <div className="mt-10 grid max-w-sm grid-cols-2 gap-3">
+        {/* Video stage: full width on mobile, framed panel on desktop. The video is a sibling of the tilt badge, never a child. */}
+        <div className="relative mx-auto h-[400px] w-full md:col-start-2 md:row-span-2 md:row-start-1 md:h-[480px] md:max-w-[480px]">
+          <HeroVideo src="/hero-v1.mp4" poster="/hero-v1-poster.jpg" />
+
+          {/* Small logo badge pinned to the top corner. About 35 percent of the stage width. */}
+          <Tilt max={12} base={{ x: 6, y: -10 }} wrapperClassName="absolute start-4 top-4 z-10 w-[35%] max-w-[170px]"
+            className="relative">
+            <img src="/logo.png" width="506" height="666" fetchPriority="high"
+              alt="شعار العمدة للديكور ومواد البناء"
+              className="h-auto w-full rounded-2xl shadow-float-lg translate-z-[40px]" />
+          </Tilt>
+
+          {/* Compact product strip pinned to the bottom, 68px high. */}
+          {featured && (
+            <button type="button" onClick={() => onOpen(featured)}
+              className="absolute inset-x-3 bottom-3 z-10 flex h-[68px] items-center gap-3 rounded-2xl bg-paper p-2 text-start text-ink shadow-float-lg transition hover:-translate-y-0.5">
+              {img && (
+                <img src={img.url} alt="" width="52" height="52" fetchpriority="high"
+                  className="size-[52px] shrink-0 rounded-xl bg-white object-contain p-1 ring-1 ring-silver" />
+              )}
+              <span className="min-w-0">
+                <span className="block text-xs font-bold text-royal">منتج مميز</span>
+                <span className="block truncate font-bold">{featured.name}</span>
+              </span>
+              <span className="ms-auto inline-flex shrink-0 items-center gap-1 text-xs font-bold text-royal">
+                عرض التفاصيل <Icon name="arrow" className="size-3" />
+              </span>
+            </button>
+          )}
+        </div>
+
+        <div className="md:col-start-1 md:row-start-2 md:self-end">
+          <div className="grid max-w-sm grid-cols-2 gap-3">
             <Stat value={categoryCount} label="أقسام" />
             <Stat value={productCount} label="منتج" />
           </div>
         </div>
-
-        {/* 3D stage */}
-        <Tilt max={16} base={{ x: 8, y: -14 }} wrapperClassName="mx-auto w-full max-w-[440px]"
-          className="relative h-[440px] sm:h-[480px]">
-          {/* Full lockup as a floating plate. Fixed width/height so nothing shifts while it loads. */}
-          <img src="/logo.png" width="506" height="666" fetchPriority="high"
-            alt="شعار العمدة للديكور ومواد البناء"
-            className="absolute inset-x-0 top-0 mx-auto h-[300px] w-auto rounded-3xl shadow-float-lg translate-z-[60px] sm:h-[340px]" />
-
-          {featured && (
-            <button type="button" onClick={() => onOpen(featured)}
-              className="absolute inset-x-4 bottom-4 translate-z-[110px] rounded-2xl bg-paper p-3 text-start text-ink shadow-float-lg transition hover:-translate-y-1">
-              <span className="flex items-center gap-3">
-                {img && (
-                  <img src={img.url} alt="" width="72" height="72" fetchpriority="high"
-                    className="size-[72px] shrink-0 rounded-xl bg-white object-contain p-1 ring-1 ring-silver" />
-                )}
-                <span className="min-w-0">
-                  <span className="block text-xs font-bold text-royal">منتج مميز</span>
-                  <span className="block truncate font-bold">{featured.name}</span>
-                  <span className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-royal">
-                    عرض التفاصيل <Icon name="arrow" className="size-3" />
-                  </span>
-                </span>
-              </span>
-            </button>
-          )}
-        </Tilt>
       </div>
     </section>
   );

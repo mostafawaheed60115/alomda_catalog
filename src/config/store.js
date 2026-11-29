@@ -2,9 +2,9 @@
 export const CONTACT = {
   name: 'العمدة',
   tagline: 'كتالوج مواد البناء والديكور',
-  phone: '01206989343',
-  phoneIntl: '+201206989343',
-  whatsapp: '201206989343', // wa.me expects digits only, with country code
+  phone: '01213063951',
+  phoneIntl: '+201213063951',
+  whatsapp: '201213063951', // wa.me expects digits only, with country code
   address: 'أسيوط - شارع كورنيش النيل - بجوار توكيل شيفروليه - وأمام كافيه Coffee66',
 };
 
