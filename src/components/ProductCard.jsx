@@ -6,8 +6,9 @@ import { featureList, formatPrice, teaser, usageText } from '../utils';
 
 /**
  * 3D catalog card. `view` = 'grid' (portrait card) | 'list' (wide row).
- * The whole card is one keyboard target: Tab reaches it, Enter or Space opens the details.
+ * Keyboard: the name button opens the details (Enter or Space), the WhatsApp link is the second stop.
  * The surface tilts with the pointer; image, chips and actions sit at different Z depths.
+ * Non-interactive layers are pointer-events-none so a click anywhere on the card reaches the name button.
  * Memoised so filtering only re-renders cards that changed.
  */
 function ProductCard({ product, categoryName, features, onOpen, view = 'grid', priority = false }) {
@@ -19,24 +20,16 @@ function ProductCard({ product, categoryName, features, onOpen, view = 'grid', p
   const chips = showText ? featureList(product.description) : [];
   const fallbackText = showText && !usage ? teaser(product.description) : '';
 
-  // Enter/Space open the card. Keys pressed on the WhatsApp link inside it keep their own behaviour.
-  const onKeyDown = (e) => {
-    if (e.target !== e.currentTarget) return;
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      onOpen(product);
-    }
-  };
-
   return (
     <li>
-      <Tilt max={list ? 5 : 8} role="button" tabIndex={0} aria-haspopup="dialog" aria-label={product.name}
-        onClick={() => onOpen(product)} onKeyDown={onKeyDown}
-        className={`relative flex h-full cursor-pointer rounded-2xl bg-white p-3 shadow-float ring-1 ring-silver/60 transition-[transform,box-shadow] duration-200 hover:shadow-float-lg ${
+      {/* Stretched link: the name button's ::after covers the whole card, so a click anywhere opens it.
+          The WhatsApp link sits above that layer (z-10). The focus ring shows on the whole card. */}
+      <Tilt max={list ? 5 : 8}
+        className={`relative flex h-full cursor-pointer rounded-2xl bg-white p-3 shadow-float ring-1 ring-silver/60 transition-[transform,box-shadow] duration-200 hover:shadow-float-lg has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-royal ${
           list ? 'flex-row items-stretch gap-4' : 'flex-col'
         }`}>
         {/* image well: paper plate so white product photos read as framed */}
-        <div className={`${list ? 'translate-z-4' : 'translate-z-8'} relative shrink-0 overflow-hidden rounded-xl bg-paper shadow-md ring-1 ring-silver/70 ${
+        <div className={`${list ? 'translate-z-4' : 'translate-z-8'} pointer-events-none relative shrink-0 overflow-hidden rounded-xl bg-paper shadow-md ring-1 ring-silver/70 ${
           list ? 'w-36 sm:w-52' : 'aspect-[4/5] w-full'
         }`}>
           {img ? (
@@ -54,8 +47,14 @@ function ProductCard({ product, categoryName, features, onOpen, view = 'grid', p
         </div>
 
         {/* details */}
-        <div className={`translate-z-4 flex min-w-0 flex-1 flex-col ${list ? 'py-1' : 'px-1 pb-1 pt-4'}`}>
-          <h3 className="text-lg font-bold leading-snug">{product.name}</h3>
+        {/* no transform here: it would become the containing block of the stretched ::after and shrink its hit area */}
+        <div className={`pointer-events-none flex min-w-0 flex-1 flex-col ${list ? 'py-1' : 'px-1 pb-1 pt-4'}`}>
+          <h3 className="text-lg font-bold leading-snug">
+            <button type="button" aria-haspopup="dialog" onClick={() => onOpen(product)}
+              className="pointer-events-auto text-start after:absolute after:inset-0 after:content-['']">
+              {product.name}
+            </button>
+          </h3>
 
           {usage && (
             <p className="mt-2 flex items-start gap-2 text-sm font-semibold text-ink/80">
@@ -78,8 +77,8 @@ function ProductCard({ product, categoryName, features, onOpen, view = 'grid', p
             {hasPrice ? <span className="text-lg font-bold text-royal">{formatPrice(product.price)}</span> : <span />}
             <span className="translate-z-6 flex items-center gap-2">
               <a href={productInquiryLink(product.name)} target="_blank" rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()} aria-label={`استفسر عن ${product.name} عبر واتساب`}
-                className="grid size-11 place-items-center rounded-lg bg-ink text-paper shadow-edge-ink-sm transition hover:-translate-y-0.5">
+                aria-label={`استفسر عن ${product.name} عبر واتساب`}
+                className="pointer-events-auto relative z-10 grid size-11 place-items-center rounded-lg bg-ink text-paper shadow-edge-ink-sm transition hover:-translate-y-0.5">
                 <Icon name="chat" className="size-4" />
               </a>
               {/* the one primary action on the card */}

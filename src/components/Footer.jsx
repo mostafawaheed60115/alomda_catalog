@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-8">
           <Logo light />
           <p className="max-w-md text-sm">{CONTACT.address}</p>
-          <a href={telLink} dir="ltr" className="font-bold text-paper hover:underline">{CONTACT.phone}</a>
+          <a href={telLink} dir="ltr" className="inline-flex min-h-[44px] items-center font-bold text-paper hover:underline">{CONTACT.phone}</a>
         </div>
         <p className="border-t border-paper/10 py-4 text-center text-xs">© {new Date().getFullYear()} العمدة. جميع الحقوق محفوظة.</p>
       </footer>

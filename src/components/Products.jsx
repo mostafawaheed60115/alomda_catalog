@@ -123,14 +123,14 @@ export default function Products({ categories, products, features, counts, categ
   const cardProps = { features, onOpen, view };
 
   return (
-    <section id="products" aria-labelledby="prod-title" className="scroll-mt-24 bg-silver/25 pb-16 pt-16">
+    <section id="products" aria-labelledby="prod-title" className="scroll-mt-[var(--header-h,76px)] bg-silver/25 pb-16 pt-16">
       <div className="mx-auto max-w-6xl px-4">
         <SectionTitle id="prod-title" eyebrow="المنتجات" title={activeName ? `منتجات ${activeName}` : 'كل المنتجات'}
           hint={`${filtered.length} منتج`} />
       </div>
 
       {/* sticky toolbar */}
-      <div className="sticky top-[76px] z-20 mb-8 border-y border-silver/60 bg-paper/95 py-3 backdrop-blur">
+      <div className="sticky top-[var(--header-h,76px)] z-20 mb-8 border-y border-silver/60 bg-paper/95 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4">
           <div className="flex flex-wrap items-center gap-3">
             <SearchBar value={query} onChange={setQuery} suggestions={suggestions} onOpen={onOpen} />
@@ -150,7 +150,7 @@ export default function Products({ categories, products, features, counts, categ
               const n = c.id ? counts[c.id] ?? 0 : products.length;
               return (
                 <button key={c.id ?? 'all'} type="button" aria-pressed={on} onClick={() => onCategory(c.id)}
-                  className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-bold transition hover:-translate-y-0.5 active:translate-y-0.5 ${
+                  className={`flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-bold transition hover:-translate-y-0.5 active:translate-y-0.5 ${
                     on ? 'bg-royal text-paper shadow-edge-royal-sm' : 'bg-white text-ink ring-1 ring-silver shadow-edge-paper-sm'
                   }`}>
                   {c.name}

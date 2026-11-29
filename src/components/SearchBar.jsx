@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { SEARCH_INPUT_ID, SEARCH_LIST_ID, focusSearch, scrollToProducts } from '../search/focus.js';
-
-const SNIPPET_LEN = 70; // characters of a description row shown under a suggestion
+import { snippetOf } from '../search/snippet.js';
 
 const optionId = (i) => `${SEARCH_LIST_ID}-opt-${i}`;
 
@@ -20,19 +19,6 @@ function Marked({ text, ranges = [] }) {
   }
   parts.push(text.slice(at));
   return <>{parts}</>;
-}
-
-/** A short window of a description row that keeps its first match in view. */
-function snippetOf(text, ranges) {
-  if (text.length <= SNIPPET_LEN) return { text, ranges };
-  const first = Math.min(...ranges.map((r) => r[0]));
-  const from = Math.max(0, first - 20);
-  const lead = from > 0 ? 1 : 0; // one char for the leading ellipsis
-  const shift = (x) => Math.max(lead, x - from + lead);
-  return {
-    text: (lead ? '…' : '') + text.slice(from, from + SNIPPET_LEN) + (from + SNIPPET_LEN < text.length ? '…' : ''),
-    ranges: ranges.map(([s, e]) => [shift(s), shift(e)]),
-  };
 }
 
 /**
@@ -151,7 +137,7 @@ export default function SearchBar({ value, onChange, suggestions, onOpen }) {
             setActive(-1);
             inputRef.current?.focus();
           }}
-          className="absolute end-2 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-ink/70 transition hover:bg-silver/40 hover:text-ink">
+          className="absolute end-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-ink/70 transition hover:bg-silver/40 hover:text-ink">
           <Icon name="close" className="size-5" />
         </button>
       )}
@@ -163,7 +149,7 @@ export default function SearchBar({ value, onChange, suggestions, onOpen }) {
           const catHit = s.matches.find((m) => m.field === 'category');
           const descHit = s.matches.find((m) => m.field === 'description');
           const on = i === cur;
-          const snip = descHit && snippetOf(descHit.text, descHit.ranges);
+          const snip = descHit && snippetOf(descHit.text, descHit.ranges ?? []);
           return (
             <li key={s.product.id} id={optionId(i)} role="option" aria-selected={on}
               onClick={() => choose(s.product)}

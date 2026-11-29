@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import Logo from './Logo';
 import { Icon } from './Icons';
 import { Btn3D } from './ui3d';
@@ -13,6 +14,21 @@ const LINKS = [
 
 /** Info strip + sticky navigation. `loading` shows a thin progress bar while revalidating. */
 export default function Header({ loading }) {
+  const headerRef = useRef(null);
+
+  // Publish the sticky header's real height as --header-h, so the sticky toolbar and #products scroll margin follow it.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return undefined;
+    const root = document.documentElement;
+    const ro = new ResizeObserver(() => root.style.setProperty('--header-h', `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty('--header-h');
+    };
+  }, []);
+
   return (
     <>
       <div className="bg-ink text-xs text-silver">
@@ -21,7 +37,7 @@ export default function Header({ loading }) {
             <Icon name="pin" className="size-4 shrink-0 text-paper" />
             {CONTACT.address}
           </span>
-          <a href={telLink} className="inline-flex items-center gap-2 font-semibold text-paper hover:underline">
+          <a href={telLink} className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-paper hover:underline">
             <Icon name="phone" className="size-4" />
             <span dir="ltr">{CONTACT.phone}</span>
           </a>
@@ -29,7 +45,7 @@ export default function Header({ loading }) {
       </div>
 
       {/* Dark header: the gold emblem and wordmark need a dark surface to stay readable. */}
-      <header className="on-ink sticky top-0 z-30 border-b-4 border-royal bg-ink/95 text-paper backdrop-blur">
+      <header ref={headerRef} className="on-ink sticky top-0 z-30 border-b-4 border-royal bg-ink/95 text-paper backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <a href="#top" aria-label="العمدة - الرئيسية"><Logo light /></a>
           <nav aria-label="القائمة الرئيسية" className="hidden items-center gap-1 md:flex">
