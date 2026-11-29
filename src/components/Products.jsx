@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import ProductCard from './ProductCard';
 import SectionTitle from './SectionTitle';
+import SearchBar from './SearchBar';
 import { Icon } from './Icons';
 import { Btn3D } from './ui3d';
 import { useDebounce } from '../hooks/useDebounce';
 import { descendantIds } from '../utils';
 import { waLink } from '../config/store';
+import { buildIndex, search } from '../search/index.js';
 
 const GROUP_PREVIEW = 4; // cards per category in the grouped view
 const PAGE_SIZE = 12; // cards per "load more" step in the filtered view
+const SUGGESTIONS = 6; // suggestions shown under the search input
 
 // auto-fill keeps cards a sensible width even when a category has only 1-2 products.
 const GRID = 'grid gap-6 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]';
@@ -60,6 +63,7 @@ function ComingSoon({ names }) {
  * Sticky toolbar (search, categories with counts, sort, view) + the product list.
  * - No filter  -> grouped by category (a short preview of each).
  * - Filter set -> flat list with "load more".
+ * - Search set -> fuzzy search results, best match first.
  * All filtering is client-side: browsing never touches the network.
  */
 export default function Products({ categories, products, features, counts, categoryId, onCategory, onOpen }) {
@@ -67,19 +71,32 @@ export default function Products({ categories, products, features, counts, categ
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [view, setView] = useState('grid');
   const [sort, setSort] = useState('default');
-  const q = useDebounce(query.trim().toLowerCase());
+  const q = useDebounce(query.trim());
 
   const roots = useMemo(() => categories.filter((c) => !c.parentId), [categories]);
   const nameOf = useMemo(() => Object.fromEntries(categories.map((c) => [c.id, c.name])), [categories]);
+
+  // Fuzzy search index, built once per catalog.
+  const index = useMemo(() => buildIndex(products, categories), [products, categories]);
+  const results = useMemo(() => (q ? search(index, q, { categoryId }) : []), [index, q, categoryId]);
+  const suggestions = useMemo(
+    () => results.slice(0, SUGGESTIONS).map((r) => ({ ...r, categoryName: nameOf[r.product.categoryId] })),
+    [results, nameOf],
+  );
 
   // Reset paging whenever the filter changes.
   useEffect(() => setLimit(PAGE_SIZE), [categoryId, q, sort]);
 
   const filtered = useMemo(() => {
-    const ids = categoryId ? descendantIds(categories, categoryId) : null;
-    const out = products.filter((p) => (!ids || ids.has(p.categoryId)) && (!q || p.name.toLowerCase().includes(q)));
+    let out;
+    if (q) {
+      out = results.map((r) => r.product); // relevance order
+    } else {
+      const ids = categoryId ? descendantIds(categories, categoryId) : null;
+      out = products.filter((p) => !ids || ids.has(p.categoryId));
+    }
     return sort === 'name' ? [...out].sort((a, b) => a.name.localeCompare(b.name, 'ar')) : out;
-  }, [products, categories, categoryId, q, sort]);
+  }, [products, categories, categoryId, q, results, sort]);
 
   const grouped = !categoryId && !q;
 
@@ -116,12 +133,7 @@ export default function Products({ categories, products, features, counts, categ
       <div className="sticky top-[76px] z-20 mb-8 border-y border-silver/60 bg-paper/95 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4">
           <div className="flex flex-wrap items-center gap-3">
-            <label className="relative min-w-[200px] flex-1">
-              <span className="sr-only">ابحث عن منتج</span>
-              <Icon name="search" className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink/50" />
-              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ابحث عن منتج بالاسم"
-                className="w-full rounded-xl border-2 border-silver bg-white py-2.5 pe-4 ps-12 font-semibold outline-none transition focus:border-royal" />
-            </label>
+            <SearchBar value={query} onChange={setQuery} suggestions={suggestions} onOpen={onOpen} />
             <label className="flex items-center gap-2 text-sm font-bold">
               <span className="sr-only sm:not-sr-only">ترتيب</span>
               <select value={sort} onChange={(e) => setSort(e.target.value)}
@@ -195,8 +207,13 @@ export default function Products({ categories, products, features, counts, categ
           </>
         ) : q ? (
           <div className="rounded-2xl bg-white px-6 py-14 text-center shadow-float">
-            <p className="text-lg font-bold">لا توجد نتائج لـ "{query}"</p>
-            <Btn3D className="mt-5" onClick={() => setQuery('')}>مسح البحث</Btn3D>
+            <p className="text-lg font-bold">لا توجد نتائج لـ "{query.trim()}"</p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <Btn3D variant="ink" href={waLink(`مرحبا اود الاستفسار عن ${query.trim()}`)} target="_blank" rel="noopener noreferrer">
+                <Icon name="chat" className="size-4" /> استفسر عبر واتساب
+              </Btn3D>
+              <Btn3D onClick={() => setQuery('')}>مسح البحث</Btn3D>
+            </div>
           </div>
         ) : (
           <ComingSoon names={[activeName ?? 'هذا القسم']} />

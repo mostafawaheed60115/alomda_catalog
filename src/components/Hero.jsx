@@ -1,6 +1,7 @@
 import { Icon } from './Icons';
 import { Btn3D, Tilt } from './ui3d';
 import { CONTACT, telLink } from '../config/store';
+import { focusSearch } from '../search/focus.js';
 
 const Stat = ({ value, label }) => (
   <div className="rounded-xl bg-paper/10 px-4 py-3 text-center ring-1 ring-paper/20">
@@ -34,6 +35,10 @@ export default function Hero({ categoryCount, productCount, featured, onOpen }) 
             <Btn3D href={telLink}>
               <Icon name="phone" className="size-4" /> <span dir="ltr">{CONTACT.phone}</span>
             </Btn3D>
+            <button type="button" onClick={() => focusSearch()}
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-paper ring-1 ring-paper/30 transition hover:bg-paper/10">
+              <Icon name="search" className="size-4" /> بحث
+            </button>
           </div>
 
           <div className="mt-10 grid max-w-sm grid-cols-2 gap-3">

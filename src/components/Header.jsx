@@ -2,6 +2,7 @@ import Logo from './Logo';
 import { Icon } from './Icons';
 import { Btn3D } from './ui3d';
 import { CONTACT, telLink } from '../config/store';
+import { focusSearch } from '../search/focus.js';
 
 const LINKS = [
   { href: '#about', label: 'من نحن' },
@@ -39,6 +40,10 @@ export default function Header({ loading }) {
               </a>
             ))}
           </nav>
+          <button type="button" onClick={() => focusSearch()}
+            className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-paper transition hover:bg-royal">
+            <Icon name="search" className="size-4" /> بحث
+          </button>
           <Btn3D href={telLink} className="hidden !px-4 !py-2 sm:inline-flex">
             <Icon name="phone" className="size-4" /> اتصل الآن
           </Btn3D>
