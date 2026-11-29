@@ -1,5 +1,5 @@
 import { Icon } from './Icons';
-import { Btn3D, Tilt } from './ui3d';
+import { Btn3D } from './ui3d';
 import { CONTACT, telLink } from '../config/store';
 import { focusSearch } from '../search/focus.js';
 import HeroVideo from './HeroVideo';
@@ -51,15 +51,7 @@ export default function Hero({ categoryCount, productCount, featured, onOpen }) 
 
         {/* Video stage: full width on mobile, framed panel on desktop. The video is a sibling of the tilt badge, never a child. */}
         <div className="relative mx-auto h-[400px] w-full md:col-start-2 md:row-span-2 md:row-start-1 md:h-[480px] md:max-w-[480px]">
-          <HeroVideo src="/hero-v1.mp4" poster="/hero-v1-poster.jpg" />
-
-          {/* Small logo badge pinned to the top corner. About 35 percent of the stage width. */}
-          <Tilt max={12} base={{ x: 6, y: -10 }} wrapperClassName="absolute start-4 top-4 z-10 w-[35%] max-w-[170px]"
-            className="relative">
-            <img src="/logo.png" width="506" height="666" fetchPriority="high"
-              alt="شعار العمدة للديكور ومواد البناء"
-              className="h-auto w-full rounded-2xl shadow-float-lg translate-z-[40px]" />
-          </Tilt>
+          <HeroVideo src="/hero-v2.mp4" poster="/hero-v2-poster.jpg" />
 
           {/* Compact product strip pinned to the bottom, 68px high. */}
           {featured && (
