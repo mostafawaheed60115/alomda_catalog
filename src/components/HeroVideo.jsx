@@ -76,8 +76,9 @@ export default function HeroVideo({ src, poster, className = '' }) {
         aria-hidden={fallback ? undefined : 'true'}
         aria-label={fallback ? 'فيديو تعريفي عن العمدة' : undefined}
       />
-      {/* Dark gradient keeps the logo plate and the product card readable. Pointer-transparent so native controls stay usable. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/70" />
+      {/* Soft edge gradients only, so the logo badge (top) and the product strip (bottom) stay readable. Pointer-transparent so native controls stay usable. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-ink/70 to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/80 to-transparent" />
     </div>
   );
 }
