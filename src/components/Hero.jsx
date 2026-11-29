@@ -2,6 +2,7 @@ import { Icon } from './Icons';
 import { Btn3D, Tilt } from './ui3d';
 import { CONTACT, telLink } from '../config/store';
 import { focusSearch } from '../search/focus.js';
+import HeroVideo from './HeroVideo';
 
 const Stat = ({ value, label }) => (
   <div className="rounded-xl bg-paper/10 px-4 py-3 text-center ring-1 ring-paper/25">
@@ -53,8 +54,11 @@ export default function Hero({ categoryCount, productCount, featured, onOpen }) 
         </div>
 
         {/* 3D stage */}
-        <Tilt max={16} base={{ x: 8, y: -14 }} wrapperClassName="mx-auto w-full max-w-[440px]"
-          className="relative h-[440px] sm:h-[480px]">
+        {/* The video is a sibling of the tilt surface, not a child: pointer tilt must not move or repaint it. */}
+        <div className="relative mx-auto h-[440px] w-full max-w-[440px] sm:h-[480px]">
+        <HeroVideo src="/hero-v1.mp4" poster="/hero-v1-poster.jpg" />
+        <Tilt max={16} base={{ x: 8, y: -14 }} wrapperClassName="relative h-full"
+          className="relative h-full">
           {/* Full lockup as a floating plate. Fixed width/height so nothing shifts while it loads. */}
           <img src="/logo.png" width="506" height="666" fetchPriority="high"
             alt="شعار العمدة للديكور ومواد البناء"
@@ -79,6 +83,7 @@ export default function Hero({ categoryCount, productCount, featured, onOpen }) 
             </button>
           )}
         </Tilt>
+        </div>
       </div>
     </section>
   );
