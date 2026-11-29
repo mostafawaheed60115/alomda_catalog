@@ -19,11 +19,13 @@ export function Tilt({ max = 8, base, className = '', wrapperClassName = '', chi
 
 const VARIANTS = {
   royal: 'bg-royal text-paper shadow-edge-royal hover:shadow-edge-royal active:shadow-edge-royal-sm',
+  // Gold with ink text: the main action on dark bands (ink on gold = 7.1:1).
+  gold: 'bg-gold text-ink shadow-edge-gold hover:shadow-edge-gold active:shadow-edge-gold-sm',
   ink: 'bg-ink text-paper shadow-edge-ink hover:shadow-edge-ink active:shadow-edge-ink-sm',
   paper: 'bg-paper text-ink shadow-edge-paper hover:shadow-edge-paper active:shadow-edge-paper-sm',
 };
 
-/** Extruded 3D button: lifts on hover, presses down on click. Renders <a> when `href` is set. */
+/** Extruded 3D button: lifts on hover, presses down on click. Renders <a> when `href` is set. min-h keeps a 44px tap target. */
 export function Btn3D({ variant = 'royal', className = '', href, children, ...rest }) {
   const Tag = href ? 'a' : 'button';
   const extra = href ? {} : { type: 'button' };
@@ -32,7 +34,7 @@ export function Btn3D({ variant = 'royal', className = '', href, children, ...re
       href={href}
       {...extra}
       {...rest}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition duration-150 hover:-translate-y-0.5 active:translate-y-1 ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition duration-150 hover:-translate-y-0.5 active:translate-y-1 ${VARIANTS[variant]} ${className}`}
     >
       {children}
     </Tag>

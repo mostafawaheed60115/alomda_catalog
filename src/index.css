@@ -12,7 +12,11 @@
     html { scroll-behavior: smooth; }
   }
   body { @apply bg-paper font-sans text-ink; }
-  :focus-visible { @apply outline-none ring-4 ring-royal/40; }
+  /* One focus style everywhere: royal outline. Dark bands switch to gold (.on-ink below). */
+  :focus-visible {
+    outline: 3px solid theme('colors.royal.DEFAULT');
+    outline-offset: 3px;
+  }
   ::selection { @apply bg-royal text-paper; }
 }
 
@@ -28,18 +32,14 @@
   }
   .tilt.is-active { @apply duration-75; }
 
-  /* Section heading with the brand's chamfered accent bar */
-  .eyebrow { @apply mb-2 inline-block bg-royal px-3 py-1 text-xs font-bold tracking-wide text-paper clip-chip; }
+  /* Section eyebrow chip: royal on light bands, gold on dark bands. */
+  .eyebrow { @apply mb-3 inline-block bg-royal px-3 py-1 text-xs font-bold tracking-wide text-paper clip-chip; }
+  .eyebrow-gold { @apply bg-gold text-ink; }
 
-  /* Skeleton shimmer for loading states */
-  .shimmer {
-    background: linear-gradient(90deg, #bebdba55 25%, #f6f6f6 50%, #bebdba55 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.2s linear infinite;
-  }
+  /* Focus on dark surfaces: gold reads better than royal on ink. */
+  .on-ink :focus-visible { outline-color: theme('colors.gold'); }
 }
 
-@keyframes shimmer { to { background-position: -200% 0; } }
 @keyframes load-bar { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
 
 @media (prefers-reduced-motion: reduce) {

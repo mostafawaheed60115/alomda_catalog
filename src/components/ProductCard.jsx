@@ -6,6 +6,7 @@ import { featureList, formatPrice, teaser, usageText } from '../utils';
 
 /**
  * 3D catalog card. `view` = 'grid' (portrait card) | 'list' (wide row).
+ * The whole card is one keyboard target: Tab reaches it, Enter or Space opens the details.
  * The surface tilts with the pointer; image, chips and actions sit at different Z depths.
  * Memoised so filtering only re-renders cards that changed.
  */
@@ -18,14 +19,24 @@ function ProductCard({ product, categoryName, features, onOpen, view = 'grid', p
   const chips = showText ? featureList(product.description) : [];
   const fallbackText = showText && !usage ? teaser(product.description) : '';
 
+  // Enter/Space open the card. Keys pressed on the WhatsApp link inside it keep their own behaviour.
+  const onKeyDown = (e) => {
+    if (e.target !== e.currentTarget) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onOpen(product);
+    }
+  };
+
   return (
     <li>
-      <Tilt max={list ? 5 : 8} onClick={() => onOpen(product)}
-        className={`relative flex h-full cursor-pointer rounded-2xl bg-white p-3 shadow-float ${
+      <Tilt max={list ? 5 : 8} role="button" tabIndex={0} aria-haspopup="dialog" aria-label={product.name}
+        onClick={() => onOpen(product)} onKeyDown={onKeyDown}
+        className={`relative flex h-full cursor-pointer rounded-2xl bg-white p-3 shadow-float ring-1 ring-silver/60 transition-[transform,box-shadow] duration-200 hover:shadow-float-lg ${
           list ? 'flex-row items-stretch gap-4' : 'flex-col'
         }`}>
-        {/* image */}
-        <div className={`${list ? 'translate-z-4' : 'translate-z-8'} relative shrink-0 overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-silver/70 ${
+        {/* image well: paper plate so white product photos read as framed */}
+        <div className={`${list ? 'translate-z-4' : 'translate-z-8'} relative shrink-0 overflow-hidden rounded-xl bg-paper shadow-md ring-1 ring-silver/70 ${
           list ? 'w-36 sm:w-52' : 'aspect-[4/5] w-full'
         }`}>
           {img ? (
@@ -44,9 +55,7 @@ function ProductCard({ product, categoryName, features, onOpen, view = 'grid', p
 
         {/* details */}
         <div className={`translate-z-4 flex min-w-0 flex-1 flex-col ${list ? 'py-1' : 'px-1 pb-1 pt-4'}`}>
-          <h3 className="text-lg font-bold leading-snug">
-            <button type="button" className="rounded text-start">{product.name}</button>
-          </h3>
+          <h3 className="text-lg font-bold leading-snug">{product.name}</h3>
 
           {usage && (
             <p className="mt-2 flex items-start gap-2 text-sm font-semibold text-ink/80">
@@ -66,14 +75,15 @@ function ProductCard({ product, categoryName, features, onOpen, view = 'grid', p
           )}
 
           <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-            {hasPrice ? <span className="font-bold text-royal">{formatPrice(product.price)}</span> : <span />}
+            {hasPrice ? <span className="text-lg font-bold text-royal">{formatPrice(product.price)}</span> : <span />}
             <span className="translate-z-6 flex items-center gap-2">
               <a href={productInquiryLink(product.name)} target="_blank" rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()} aria-label={`استفسر عن ${product.name} عبر واتساب`}
-                className="grid size-9 place-items-center rounded-lg bg-ink text-paper shadow-edge-ink-sm transition hover:-translate-y-0.5">
+                className="grid size-11 place-items-center rounded-lg bg-ink text-paper shadow-edge-ink-sm transition hover:-translate-y-0.5">
                 <Icon name="chat" className="size-4" />
               </a>
-              <span className="inline-flex items-center gap-1 rounded-lg bg-royal px-3 py-2 text-xs font-bold text-paper shadow-edge-royal-sm">
+              {/* the one primary action on the card */}
+              <span className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-royal px-3 text-xs font-bold text-paper shadow-edge-royal-sm">
                 التفاصيل <Icon name="arrow" className="size-3" />
               </span>
             </span>

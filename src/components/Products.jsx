@@ -26,8 +26,8 @@ const SORTS = [
 function ViewToggle({ view, onChange }) {
   const btn = (id, label, d) => (
     <button type="button" aria-pressed={view === id} aria-label={label} onClick={() => onChange(id)}
-      className={`grid size-10 place-items-center rounded-lg transition ${
-        view === id ? 'bg-royal text-paper shadow-edge-royal-sm' : 'bg-paper text-ink shadow-edge-paper-sm'
+      className={`grid size-11 place-items-center rounded-lg transition ${
+        view === id ? 'bg-royal text-paper shadow-edge-royal-sm' : 'bg-white text-ink ring-1 ring-silver shadow-edge-paper-sm'
       }`}>
       <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
         <path d={d} />
@@ -137,7 +137,7 @@ export default function Products({ categories, products, features, counts, categ
             <label className="flex items-center gap-2 text-sm font-bold">
               <span className="sr-only sm:not-sr-only">ترتيب</span>
               <select value={sort} onChange={(e) => setSort(e.target.value)}
-                className="rounded-xl border-2 border-silver bg-white px-3 py-2.5 font-semibold outline-none focus:border-royal">
+                className="min-h-[44px] rounded-xl border-2 border-silver bg-white px-3 font-semibold outline-none focus:border-royal">
                 {SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
               </select>
             </label>
@@ -150,8 +150,8 @@ export default function Products({ categories, products, features, counts, categ
               const n = c.id ? counts[c.id] ?? 0 : products.length;
               return (
                 <button key={c.id ?? 'all'} type="button" aria-pressed={on} onClick={() => onCategory(c.id)}
-                  className={`flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition hover:-translate-y-0.5 active:translate-y-0.5 ${
-                    on ? 'bg-royal text-paper shadow-edge-royal-sm' : 'bg-white text-ink shadow-edge-paper-sm'
+                  className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-bold transition hover:-translate-y-0.5 active:translate-y-0.5 ${
+                    on ? 'bg-royal text-paper shadow-edge-royal-sm' : 'bg-white text-ink ring-1 ring-silver shadow-edge-paper-sm'
                   }`}>
                   {c.name}
                   <span className={`rounded-full px-2 text-xs ${on ? 'bg-paper text-royal' : 'bg-ink text-paper'}`}>{n}</span>
@@ -176,7 +176,7 @@ export default function Products({ categories, products, features, counts, categ
                   </h3>
                   {items.length > GROUP_PREVIEW && category.id !== 'other' && (
                     <button type="button" onClick={() => onCategory(category.id)}
-                      className="inline-flex items-center gap-1 rounded-lg px-3 py-1 text-sm font-bold text-royal hover:bg-royal hover:text-paper">
+                      className="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-3 text-sm font-bold text-royal hover:bg-royal hover:text-paper">
                       عرض الكل ({items.length}) <Icon name="arrow" className="size-4" />
                     </button>
                   )}

@@ -29,22 +29,22 @@ export default function Header({ loading }) {
       </div>
 
       {/* Dark header: the gold emblem and wordmark need a dark surface to stay readable. */}
-      <header className="sticky top-0 z-30 border-b-4 border-royal bg-ink/95 text-paper backdrop-blur">
+      <header className="on-ink sticky top-0 z-30 border-b-4 border-royal bg-ink/95 text-paper backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <a href="#top" aria-label="العمدة - الرئيسية"><Logo light /></a>
           <nav aria-label="القائمة الرئيسية" className="hidden items-center gap-1 md:flex">
             {LINKS.map((l) => (
               <a key={l.href} href={l.href}
-                className="rounded-lg px-4 py-2 font-semibold text-paper transition hover:bg-royal hover:text-paper">
+                className="inline-flex min-h-[44px] items-center rounded-lg px-4 font-bold text-paper transition hover:bg-royal">
                 {l.label}
               </a>
             ))}
           </nav>
           <button type="button" onClick={() => focusSearch()}
-            className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-paper transition hover:bg-royal">
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3 font-bold text-paper transition hover:bg-royal">
             <Icon name="search" className="size-4" /> بحث
           </button>
-          <Btn3D href={telLink} className="hidden !px-4 !py-2 sm:inline-flex">
+          <Btn3D href={telLink} variant="gold" className="hidden !px-4 !py-2 sm:inline-flex">
             <Icon name="phone" className="size-4" /> اتصل الآن
           </Btn3D>
         </div>

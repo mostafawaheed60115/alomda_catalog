@@ -6,7 +6,7 @@ import { CONTACT, telLink, waLink } from '../config/store';
 export default function Footer() {
   return (
     <>
-      <footer className="border-t-4 border-royal bg-ink pb-24 text-silver md:pb-0">
+      <footer className="on-ink border-t-4 border-gold bg-ink pb-24 text-silver md:pb-0">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-8">
           <Logo light />
           <p className="max-w-md text-sm">{CONTACT.address}</p>
@@ -15,10 +15,10 @@ export default function Footer() {
         <p className="border-t border-paper/10 py-4 text-center text-xs">© {new Date().getFullYear()} العمدة. جميع الحقوق محفوظة.</p>
       </footer>
 
-      {/* Mobile quick actions: always one tap away from calling */}
-      <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-3 bg-paper/95 p-3 shadow-[0_-8px_20px_-10px_rgb(30_30_30/.4)] backdrop-blur md:hidden">
+      {/* Mobile quick actions: always one tap away from calling. Both buttons are 44px+ tall. */}
+      <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-3 border-t-2 border-gold bg-paper/95 p-3 shadow-[0_-8px_20px_-10px_rgb(30_30_30/.4)] backdrop-blur md:hidden">
         <Btn3D href={telLink}><Icon name="phone" className="size-4" /> اتصل</Btn3D>
-        <Btn3D href={waLink()} target="_blank" rel="noopener noreferrer" variant="ink">
+        <Btn3D href={waLink()} target="_blank" rel="noopener noreferrer" variant="gold">
           <Icon name="chat" className="size-4" /> واتساب
         </Btn3D>
       </div>

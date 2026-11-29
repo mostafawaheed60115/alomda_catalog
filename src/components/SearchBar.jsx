@@ -14,7 +14,8 @@ function Marked({ text, ranges = [] }) {
     const start = Math.max(s, at);
     if (e <= start) continue;
     if (start > at) parts.push(text.slice(at, start));
-    parts.push(<mark key={start} className="rounded-sm bg-silver px-0.5 text-ink">{text.slice(start, e)}</mark>);
+    // gold + ink: 7.1:1 on both white rows and the royal selected row
+    parts.push(<mark key={start} className="rounded-sm bg-gold px-0.5 font-bold text-ink">{text.slice(start, e)}</mark>);
     at = e;
   }
   parts.push(text.slice(at));
@@ -118,7 +119,7 @@ export default function SearchBar({ value, onChange, suggestions, onOpen }) {
   };
 
   return (
-    <div ref={wrapRef} className="relative min-w-[220px] flex-1">
+    <div ref={wrapRef} className="relative w-full sm:w-auto sm:min-w-[280px] sm:flex-1">
       <label htmlFor={SEARCH_INPUT_ID} className="sr-only">ابحث في المنتجات</label>
       <Icon name="search" className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink/60" />
       <input id={SEARCH_INPUT_ID} ref={inputRef} type="text" role="combobox" value={value}
@@ -135,7 +136,7 @@ export default function SearchBar({ value, onChange, suggestions, onOpen }) {
         aria-activedescendant={activeId}
         placeholder="ابحث بالاسم أو القسم أو المميزات"
         enterKeyHint="search" autoComplete="off" spellCheck={false}
-        className="h-14 w-full rounded-xl border-2 border-silver bg-white ps-12 pe-24 text-base font-semibold outline-none transition focus:border-royal motion-safe:duration-150" />
+        className="h-14 w-full rounded-xl border-2 border-royal/60 bg-white ps-12 pe-24 text-base font-semibold shadow-edge-paper-sm outline-none transition focus:border-royal focus:ring-4 focus:ring-royal/20 motion-safe:duration-150" />
 
       {!value && (
         <kbd aria-hidden="true"
@@ -167,7 +168,7 @@ export default function SearchBar({ value, onChange, suggestions, onOpen }) {
             <li key={s.product.id} id={optionId(i)} role="option" aria-selected={on}
               onClick={() => choose(s.product)}
               onPointerEnter={() => setActive(i)}
-              className={`cursor-pointer rounded-lg px-3 py-2.5 ${on ? 'bg-royal text-paper' : 'hover:bg-silver/40'}`}>
+              className={`min-h-[44px] cursor-pointer rounded-lg px-3 py-2.5 ${on ? 'bg-royal text-paper' : 'hover:bg-silver/40'}`}>
               <span className="block font-bold">
                 <Marked text={s.product.name} ranges={nameHit?.ranges} />
               </span>
