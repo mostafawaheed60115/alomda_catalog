@@ -1,9 +1,10 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { Icon } from './Icons';
 import { Tilt } from './ui3d';
 import SectionTitle from './SectionTitle';
 
 const CategoryTile = memo(function CategoryTile({ category, count, active, onSelect }) {
+  const [broken, setBroken] = useState(false); // image failed: show the same icon fallback as product cards
   return (
     <li>
       {/* Whole surface is clickable; the inner button keeps it keyboard/screen-reader reachable
@@ -14,17 +15,17 @@ const CategoryTile = memo(function CategoryTile({ category, count, active, onSel
         }`}>
         {/* image pops forward */}
         <div className="translate-z-8 mx-auto grid aspect-[4/3] w-full place-items-center rounded-xl bg-white shadow-md ring-1 ring-silver/50">
-          {category.imageUrl ? (
+          {category.imageUrl && !broken ? (
             <img src={category.imageUrl} alt="" width="240" height="180" loading="lazy" decoding="async"
-              className="h-full w-full rounded-xl object-contain p-3" />
+              onError={() => setBroken(true)} className="h-full w-full rounded-xl object-contain p-3" />
           ) : (
-            <Icon name="layers" className="size-10 text-royal" />
+            <span className="grid h-full place-items-center text-royal"><Icon name="box" className="size-12" /></span>
           )}
         </div>
 
         <div className="translate-z-4 mt-4 flex items-center justify-between gap-2">
           <h3 className="text-xl font-bold">
-            <button type="button" aria-pressed={active} className="min-h-[44px] rounded text-start">{category.name}</button>
+            <button type="button" aria-pressed={active} className="min-h-[44px] min-w-[44px] rounded text-start">{category.name}</button>
           </h3>
           <span className={`rounded-full px-3 py-1 text-xs font-bold ${active ? 'bg-paper text-royal' : 'bg-ink text-paper'}`}>
             {count} منتج

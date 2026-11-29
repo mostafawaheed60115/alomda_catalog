@@ -25,7 +25,7 @@ export default function Contact() {
           <div className="space-y-4">
             <Item icon="pin" label="العنوان">{CONTACT.address}</Item>
             <Item icon="phone" label="رقم التواصل">
-              <a href={telLink} dir="ltr" className="inline-block hover:underline">{CONTACT.phone}</a>
+              <a href={telLink} dir="ltr" className="inline-flex min-h-[44px] items-center hover:underline">{CONTACT.phone}</a>
             </Item>
           </div>
 

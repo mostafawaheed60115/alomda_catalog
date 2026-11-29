@@ -206,7 +206,8 @@ export default function Products({ categories, products, features, counts, categ
             )}
           </>
         ) : q ? (
-          <div className="rounded-2xl bg-white px-6 py-14 text-center shadow-float">
+          // scroll offset: clears the sticky header and toolbar when this block is scrolled into view
+          <div className="scroll-mt-[calc(var(--header-h,76px)+9rem)] rounded-2xl bg-white px-6 py-14 text-center shadow-float">
             <p className="text-lg font-bold">لا توجد نتائج لـ "{query.trim()}"</p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
               <Btn3D variant="ink" href={waLink(`مرحبا اود الاستفسار عن ${query.trim()}`)} target="_blank" rel="noopener noreferrer">
