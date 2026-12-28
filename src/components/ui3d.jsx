@@ -17,16 +17,19 @@ export function Tilt({ max = 8, base, className = '', wrapperClassName = '', chi
   );
 }
 
+// Contrast: white on brand 8.6:1, brand-ink on gold 5.3:1, brand on white 8.6:1, white on brand-deep 10.7:1.
 const VARIANTS = {
-  royal: 'bg-royal text-paper shadow-edge-royal hover:shadow-edge-royal active:shadow-edge-royal-sm',
-  // Gold with ink text: the main action on dark bands (ink on gold = 7.1:1).
-  gold: 'bg-gold text-ink shadow-edge-gold hover:shadow-edge-gold active:shadow-edge-gold-sm',
-  ink: 'bg-ink text-paper shadow-edge-ink hover:shadow-edge-ink active:shadow-edge-ink-sm',
-  paper: 'bg-paper text-ink shadow-edge-paper hover:shadow-edge-paper active:shadow-edge-paper-sm',
+  brand: 'bg-brand text-white shadow-edge-brand hover:shadow-edge-brand active:shadow-edge-brand-sm',
+  // The one primary action per view: gold with brand-ink text.
+  gold: 'bg-gold text-brand-ink shadow-edge-gold hover:shadow-edge-gold active:shadow-edge-gold-sm',
+  deep: 'bg-brand-deep text-white shadow-edge-deep hover:shadow-edge-deep active:shadow-edge-deep-sm',
+  white: 'bg-white text-brand shadow-edge-white hover:shadow-edge-white active:shadow-edge-white-sm',
+  // Secondary action on brand bands.
+  outline: 'bg-transparent text-white ring-1 ring-white/45 hover:bg-white/10',
 };
 
-/** Extruded 3D button: lifts on hover, presses down on click. Renders <a> when `href` is set. min-h keeps a 44px tap target. */
-export function Btn3D({ variant = 'royal', className = '', href, children, ...rest }) {
+/** Extruded button: lifts on hover, presses down on click. Renders <a> when `href` is set. min-h keeps a 44px tap target. */
+export function Btn3D({ variant = 'brand', className = '', href, children, ...rest }) {
   const Tag = href ? 'a' : 'button';
   const extra = href ? {} : { type: 'button' };
   return (

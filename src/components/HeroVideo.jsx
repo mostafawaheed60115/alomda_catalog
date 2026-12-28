@@ -113,7 +113,7 @@ export default function HeroVideo({ src, poster, className = '' }) {
   return (
     <div
       ref={boxRef}
-      className={`absolute inset-0 overflow-hidden rounded-3xl ring-1 ring-gold/60 ${className}`}
+      className={`absolute inset-0 overflow-hidden rounded-3xl bg-brand-deep ring-2 ring-sand/60 ${className}`}
     >
       <video
         ref={videoRef}
@@ -128,16 +128,16 @@ export default function HeroVideo({ src, poster, className = '' }) {
         aria-label={fallback ? 'فيديو تعريفي عن العمدة' : undefined}
       />
       {/* Soft top edge only, so the sound button stays readable. Pointer-transparent so it can be clicked. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-ink/70 to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-brand-deep/70 to-transparent" />
       {/* Bottom edge: the product strip sits here. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/80 to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-brand-deep/80 to-transparent" />
 
       {/* Sound button. Top corner: the product strip uses the bottom, and the mobile footer bar sits at the viewport bottom. */}
       <button
         type="button"
         onClick={toggleSound}
         aria-pressed={soundOn}
-        className="absolute end-3 top-3 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl bg-ink/70 px-3 text-sm font-bold text-paper ring-1 ring-paper/30 backdrop-blur transition hover:bg-ink"
+        className="absolute end-3 top-3 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl bg-brand-deep/70 px-3 text-sm font-bold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-brand-deep"
       >
         <SoundIcon on={soundOn} />
         <span>{label}</span>

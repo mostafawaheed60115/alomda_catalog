@@ -1,51 +1,77 @@
 import { Icon } from './Icons';
-import { Btn3D, Tilt } from './ui3d';
+import { Btn3D } from './ui3d';
 import SectionTitle from './SectionTitle';
-import { CONTACT, mapLink, telLink, waLink } from '../config/store';
+import { BRANCHES, BRANCH_PHONES, CONTACT, branchMapLink, facebookLink, mailLink, telLink, telOf, waLink } from '../config/store';
+import { CLOSING } from '../config/content';
 
-const Item = ({ icon, label, children }) => (
-  <div className="flex items-start gap-4 rounded-2xl bg-paper/10 p-4 text-paper ring-1 ring-paper/25">
-    <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-gold text-ink shadow-edge-gold-sm">
-      <Icon name={icon} className="size-6" />
+const Row = ({ icon, label, children }) => (
+  <div className="flex items-start gap-4">
+    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-edge-brand-sm">
+      <Icon name={icon} className="size-5" />
     </span>
-    <div>
-      <div className="text-sm font-bold text-gold">{label}</div>
+    <div className="min-w-0">
+      <div className="text-sm font-bold text-brand/80">{label}</div>
       <div className="text-lg font-bold leading-snug">{children}</div>
     </div>
   </div>
 );
 
-/** Contact section on the royal band: address and phone, plus a dark card with call, WhatsApp and map actions. */
+/** Branches & contact (mist band): two branch cards with map links, hours, lines, email and Facebook. */
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="on-ink scroll-mt-24 bg-royal text-paper">
-      <div className="mx-auto max-w-6xl px-4 py-16">
-        <SectionTitle id="contact-title" tone="royal" eyebrow="تواصل معنا" title="زورونا أو اتصلوا بنا" />
-        <div className="grid items-stretch gap-8 lg:grid-cols-2">
-          <div className="space-y-4">
-            <Item icon="pin" label="العنوان">{CONTACT.address}</Item>
-            <Item icon="phone" label="رقم التواصل">
-              <a href={telLink} dir="ltr" className="inline-flex min-h-[44px] items-center hover:underline">{CONTACT.phone}</a>
-            </Item>
-          </div>
+    <section id="branches" aria-labelledby="contact-title" className="tile-texture-brand scroll-mt-24 bg-mist">
+      <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+        <SectionTitle id="contact-title" no="05" title="فروعنا وتواصل معنا" en="CONTACT US" hint="يسعدنا استقبالكم في فروع العمدة" />
 
-          <Tilt max={7} base={{ x: 4, y: -5 }}
-            className="flex h-full flex-col justify-between gap-6 rounded-3xl bg-ink p-8 text-paper shadow-float-lg ring-1 ring-gold/30">
-            <div className="translate-z-8">
-              <h3 className="text-2xl font-bold">محتاج استفسار عن منتج؟</h3>
-              <p className="mt-2 text-silver">كلمنا مباشرة وهنساعدك تختار المنتج المناسب لشغلك.</p>
-            </div>
-            <div className="translate-z-12 flex flex-wrap gap-4">
-              <Btn3D href={waLink()} variant="gold" target="_blank" rel="noopener noreferrer">
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+          {/* two columns on tablets; stacked beside the contact card on desktop so the cards are not stretched empty */}
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+            {BRANCHES.map((b) => (
+              // drop-shadow on the item: a clip-path on the card would cut a box-shadow off
+              <li key={b.id} className="drop-shadow-[0_18px_20px_rgba(8,81,89,.16)]">
+                <div className="flex h-full flex-col rounded-3xl bg-white p-6 clip-roof">
+                  <span className="grid size-12 place-items-center rounded-full bg-gold/15 text-brand">
+                    <Icon name="pin" className="size-6" />
+                  </span>
+                  <h3 className="mt-4 text-xl font-black">{b.name}</h3>
+                  <p className="mt-2 flex-1 leading-relaxed text-brand/80">{b.address}</p>
+                  <a href={branchMapLink(b)} target="_blank" rel="noopener noreferrer"
+                    className="mt-4 inline-flex min-h-[44px] items-center gap-2 self-start rounded-lg px-1 font-bold text-brand underline decoration-gold decoration-2 underline-offset-8 hover:decoration-brand">
+                    افتح الخريطة <Icon name="arrow" className="size-4" />
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="grid gap-5 rounded-3xl bg-white p-6 shadow-float ring-1 ring-brand/10 sm:p-8">
+            <Row icon="clock" label="مواعيد العمل">{CONTACT.hours}</Row>
+            <Row icon="chat" label="واتساب واتصال الكتالوج">
+              <a href={telLink} dir="ltr" className="inline-flex min-h-[44px] items-center hover:underline">{CONTACT.phone}</a>
+            </Row>
+            <Row icon="phone" label="أرقام الفروع">
+              <span className="flex flex-wrap gap-x-4">
+                {BRANCH_PHONES.map((p) => (
+                  <a key={p} href={telOf(p)} dir="ltr" className="inline-flex min-h-[44px] items-center hover:underline">{p}</a>
+                ))}
+              </span>
+            </Row>
+            <Row icon="mail" label="البريد الإلكتروني">
+              <a href={mailLink} dir="ltr" className="inline-flex min-h-[44px] items-center break-all hover:underline">{CONTACT.email}</a>
+            </Row>
+            <Row icon="facebook" label="فيسبوك">
+              <a href={facebookLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center hover:underline">{CONTACT.facebook}</a>
+            </Row>
+            <div className="flex flex-wrap gap-3 border-t border-brand/10 pt-5">
+              <Btn3D href={waLink()} target="_blank" rel="noopener noreferrer" variant="gold">
                 <Icon name="chat" className="size-4" /> واتساب
               </Btn3D>
-              <Btn3D href={telLink} variant="paper"><Icon name="phone" className="size-4" /> اتصل الآن</Btn3D>
-              <Btn3D href={mapLink} target="_blank" rel="noopener noreferrer" variant="paper">
-                <Icon name="pin" className="size-4" /> افتح الخريطة
-              </Btn3D>
+              <Btn3D href={telLink}><Icon name="phone" className="size-4" /> اتصل الآن</Btn3D>
             </div>
-          </Tilt>
+          </div>
         </div>
+
+        <p className="mt-12 text-center text-2xl font-black sm:text-3xl">{CLOSING}</p>
       </div>
     </section>
   );

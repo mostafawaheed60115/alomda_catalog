@@ -27,7 +27,7 @@ function ViewToggle({ view, onChange }) {
   const btn = (id, label, d) => (
     <button type="button" aria-pressed={view === id} aria-label={label} onClick={() => onChange(id)}
       className={`grid size-11 place-items-center rounded-lg transition ${
-        view === id ? 'bg-royal text-paper shadow-edge-royal-sm' : 'bg-white text-ink ring-1 ring-silver shadow-edge-paper-sm'
+        view === id ? 'bg-brand text-white shadow-edge-brand-sm' : 'bg-white text-brand ring-1 ring-brand/15 shadow-edge-white-sm'
       }`}>
       <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
         <path d={d} />
@@ -46,13 +46,13 @@ function ViewToggle({ view, onChange }) {
 function ComingSoon({ names }) {
   if (!names.length) return null;
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-silver bg-white/70 p-5">
+    <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-sea/40 bg-white/70 p-5">
       <p className="font-semibold">
-        <Icon name="box" className="me-2 inline size-5 align-text-bottom text-royal" />
+        <Icon name="box" className="me-2 inline size-5 align-text-bottom text-sea" />
         قريباً: <bdi>{names.join(' - ')}</bdi>
       </p>
       <Btn3D href={waLink(`مرحبا اود الاستفسار عن منتجات ${names.join(' و')}`)} target="_blank" rel="noopener noreferrer"
-        variant="ink" className="!py-2">
+        variant="deep" className="!py-2">
         <Icon name="chat" className="size-4" /> استفسر الآن
       </Btn3D>
     </div>
@@ -123,21 +123,21 @@ export default function Products({ categories, products, features, counts, categ
   const cardProps = { features, onOpen, view };
 
   return (
-    <section id="products" aria-labelledby="prod-title" className="scroll-mt-[var(--header-h,76px)] bg-silver/25 pb-16 pt-16">
+    <section id="products" aria-labelledby="prod-title" className="tile-texture-brand scroll-mt-[var(--header-h,76px)] bg-mist pb-16 pt-16">
       <div className="mx-auto max-w-6xl px-4">
-        <SectionTitle id="prod-title" eyebrow="المنتجات" title={activeName ? `منتجات ${activeName}` : 'كل المنتجات'}
+        <SectionTitle id="prod-title" en="PRODUCTS" title={activeName ? `منتجات ${activeName}` : 'كل المنتجات'}
           hint={`${filtered.length} منتج`} />
       </div>
 
       {/* sticky toolbar */}
-      <div className="sticky top-[var(--header-h,76px)] z-20 mb-8 border-y border-silver/60 bg-paper/95 py-3 backdrop-blur">
+      <div className="sticky top-[var(--header-h,76px)] z-20 mb-8 border-y border-brand/10 bg-white/95 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4">
           <div className="flex flex-wrap items-center gap-3">
             <SearchBar value={query} onChange={setQuery} suggestions={suggestions} onOpen={onOpen} />
             <label className="flex items-center gap-2 text-sm font-bold">
               <span className="sr-only sm:not-sr-only">ترتيب</span>
               <select value={sort} onChange={(e) => setSort(e.target.value)}
-                className="min-h-[44px] rounded-xl border-2 border-silver bg-white px-3 font-semibold outline-none focus:border-royal">
+                className="min-h-[44px] rounded-xl border-2 border-brand/15 bg-white px-3 font-semibold outline-none focus:border-brand">
                 {SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
               </select>
             </label>
@@ -151,10 +151,10 @@ export default function Products({ categories, products, features, counts, categ
               return (
                 <button key={c.id ?? 'all'} type="button" aria-pressed={on} onClick={() => onCategory(c.id)}
                   className={`flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-bold transition hover:-translate-y-0.5 active:translate-y-0.5 ${
-                    on ? 'bg-royal text-paper shadow-edge-royal-sm' : 'bg-white text-ink ring-1 ring-silver shadow-edge-paper-sm'
+                    on ? 'bg-brand text-white shadow-edge-brand-sm' : 'bg-white text-brand ring-1 ring-brand/15 shadow-edge-white-sm'
                   }`}>
                   {c.name}
-                  <span className={`rounded-full px-2 text-xs ${on ? 'bg-paper text-royal' : 'bg-ink text-paper'}`}>{n}</span>
+                  <span className={`rounded-full px-2 text-xs ${on ? 'bg-white text-brand' : 'bg-brand text-white'}`}>{n}</span>
                 </button>
               );
             })}
@@ -168,15 +168,15 @@ export default function Products({ categories, products, features, counts, categ
           <div className="space-y-14">
             {groups.map(({ category, items }) => (
               <div key={category.id}>
-                <div className="mb-5 flex items-center justify-between gap-3 border-b-2 border-ink/10 pb-3">
-                  <h3 className="flex items-center gap-3 text-2xl font-bold">
-                    <span className="h-7 w-2 bg-royal clip-chip" aria-hidden="true" />
+                <div className="mb-5 flex items-center justify-between gap-3 border-b-2 border-brand/10 pb-3">
+                  <h3 className="flex items-center gap-3 text-2xl font-black">
+                    <span className="h-7 w-2 bg-gold clip-chip" aria-hidden="true" />
                     {category.name}
-                    <span className="rounded-full bg-ink px-3 py-0.5 text-xs text-paper">{items.length}</span>
+                    <span className="rounded-full bg-brand px-3 py-0.5 text-xs text-white">{items.length}</span>
                   </h3>
                   {items.length > GROUP_PREVIEW && category.id !== 'other' && (
                     <button type="button" onClick={() => onCategory(category.id)}
-                      className="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-3 text-sm font-bold text-royal hover:bg-royal hover:text-paper">
+                      className="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-3 text-sm font-bold text-brand hover:bg-brand hover:text-white">
                       عرض الكل ({items.length}) <Icon name="arrow" className="size-4" />
                     </button>
                   )}
@@ -199,7 +199,7 @@ export default function Products({ categories, products, features, counts, categ
             </ul>
             {filtered.length > limit && (
               <div className="mt-10 text-center">
-                <Btn3D variant="ink" onClick={() => setLimit((n) => n + PAGE_SIZE)}>
+                <Btn3D variant="deep" onClick={() => setLimit((n) => n + PAGE_SIZE)}>
                   عرض المزيد ({filtered.length - limit})
                 </Btn3D>
               </div>
@@ -210,7 +210,7 @@ export default function Products({ categories, products, features, counts, categ
           <div className="scroll-mt-[calc(var(--header-h,76px)+9rem)] rounded-2xl bg-white px-6 py-14 text-center shadow-float">
             <p className="text-lg font-bold">لا توجد نتائج لـ "{query.trim()}"</p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-              <Btn3D variant="ink" href={waLink(`مرحبا اود الاستفسار عن ${query.trim()}`)} target="_blank" rel="noopener noreferrer">
+              <Btn3D variant="deep" href={waLink(`مرحبا اود الاستفسار عن ${query.trim()}`)} target="_blank" rel="noopener noreferrer">
                 <Icon name="chat" className="size-4" /> استفسر عبر واتساب
               </Btn3D>
               <Btn3D onClick={() => setQuery('')}>مسح البحث</Btn3D>

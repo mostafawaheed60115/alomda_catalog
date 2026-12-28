@@ -1,10 +1,15 @@
-/* Arabic and Latin subsets: Cairo has no Latin glyphs in the arabic subset alone, so Latin text fell back to a system face. */
+/* Cairo, the identity typeface. Arabic + Latin subsets (the arabic subset has no Latin glyphs).
+   800/900 carry the headings of the new identity. */
 @import '@fontsource/cairo/arabic-400.css';
 @import '@fontsource/cairo/arabic-600.css';
 @import '@fontsource/cairo/arabic-700.css';
+@import '@fontsource/cairo/arabic-800.css';
+@import '@fontsource/cairo/arabic-900.css';
 @import '@fontsource/cairo/latin-400.css';
 @import '@fontsource/cairo/latin-600.css';
 @import '@fontsource/cairo/latin-700.css';
+@import '@fontsource/cairo/latin-800.css';
+@import '@fontsource/cairo/latin-900.css';
 
 @tailwind base;
 @tailwind components;
@@ -15,13 +20,13 @@
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
   }
-  body { @apply bg-paper font-sans text-ink; }
-  /* One focus style everywhere: royal outline. Dark bands switch to gold (.on-ink below). */
+  body { @apply bg-white font-sans text-brand; }
+  /* One focus style everywhere: brand outline. Dark bands switch to sand (.on-dark below). */
   :focus-visible {
-    outline: 3px solid theme('colors.royal.DEFAULT');
+    outline: 3px solid theme('colors.brand.DEFAULT');
     outline-offset: 3px;
   }
-  ::selection { @apply bg-royal text-paper; }
+  ::selection { @apply bg-brand text-white; }
 }
 
 @layer components {
@@ -36,12 +41,25 @@
   }
   .tilt.is-active { @apply duration-75; }
 
-  /* Section eyebrow chip: royal on light bands, gold on dark bands. */
-  .eyebrow { @apply mb-3 inline-block bg-royal px-3 py-1 text-xs font-bold tracking-wide text-paper clip-chip; }
-  .eyebrow-gold { @apply bg-gold text-ink; }
+  /* Section number with the gold "rafter" tick from the logo (decorative). */
+  .rafter-tick {
+    @apply inline-block h-2 w-8;
+    background: linear-gradient(135deg, transparent 0 38%, theme('colors.gold.DEFAULT') 38% 62%, transparent 62%);
+  }
 
-  /* Focus on dark surfaces: gold reads better than royal on ink. */
-  .on-ink :focus-visible { outline-color: theme('colors.gold'); }
+  /* Diagonal tile texture (from the tile roundel) for brand bands. 6% white = a tint, not a hue. */
+  .tile-texture {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Crect x='10.4' y='10.4' width='15.2' height='15.2' fill='%23fff' fill-opacity='.06' transform='rotate(45 18 18)'/%3E%3C/svg%3E");
+    background-size: 30px 30px;
+  }
+  .tile-texture-brand {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Crect x='10.4' y='10.4' width='15.2' height='15.2' fill='%23085159' fill-opacity='.05' transform='rotate(45 18 18)'/%3E%3C/svg%3E");
+    background-size: 30px 30px;
+  }
+
+  /* Focus on dark surfaces: sand reads better than brand on brand. A light card inside a dark band switches back. */
+  .on-dark :focus-visible { outline-color: theme('colors.sand'); }
+  .on-dark .on-light :focus-visible { outline-color: theme('colors.brand.DEFAULT'); }
 }
 
 @keyframes load-bar { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
