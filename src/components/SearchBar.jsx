@@ -13,8 +13,8 @@ function Marked({ text, ranges = [] }) {
     const start = Math.max(s, at);
     if (e <= start) continue;
     if (start > at) parts.push(text.slice(at, start));
-    // gold + ink: 7.1:1 on both white rows and the royal selected row
-    parts.push(<mark key={start} className="rounded-sm bg-gold px-0.5 font-bold text-ink">{text.slice(start, e)}</mark>);
+    // brand-ink on gold: 5.3:1, on both white rows and the brand-teal selected row
+    parts.push(<mark key={start} className="rounded-sm bg-gold px-0.5 font-bold text-brand-ink">{text.slice(start, e)}</mark>);
     at = e;
   }
   parts.push(text.slice(at));
@@ -107,7 +107,7 @@ export default function SearchBar({ value, onChange, suggestions, onOpen }) {
   return (
     <div ref={wrapRef} className="relative w-full sm:w-auto sm:min-w-[280px] sm:flex-1">
       <label htmlFor={SEARCH_INPUT_ID} className="sr-only">ابحث في المنتجات</label>
-      <Icon name="search" className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink/60" />
+      <Icon name="search" className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-brand/70" />
       <input id={SEARCH_INPUT_ID} ref={inputRef} type="text" role="combobox" value={value}
         onChange={(e) => {
           onChange(e.target.value);
@@ -122,11 +122,11 @@ export default function SearchBar({ value, onChange, suggestions, onOpen }) {
         aria-activedescendant={activeId}
         placeholder="ابحث بالاسم أو القسم أو المميزات"
         enterKeyHint="search" autoComplete="off" spellCheck={false}
-        className="h-14 w-full rounded-xl border-2 border-royal/60 bg-white ps-12 pe-24 text-base font-semibold shadow-edge-paper-sm outline-none transition focus:border-royal focus:ring-4 focus:ring-royal/20 motion-safe:duration-150" />
+        className="h-14 w-full rounded-xl border-2 border-brand/40 bg-white ps-12 pe-24 text-base font-semibold shadow-edge-white-sm outline-none transition placeholder:text-brand/60 focus:border-brand focus:ring-4 focus:ring-brand/20 motion-safe:duration-150" />
 
       {!value && (
         <kbd aria-hidden="true"
-          className="pointer-events-none absolute end-4 top-1/2 hidden -translate-y-1/2 rounded-md border border-silver bg-paper px-2 py-0.5 text-xs font-bold text-ink/70 md:inline-block">
+          className="pointer-events-none absolute end-4 top-1/2 hidden -translate-y-1/2 rounded-md border border-brand/20 bg-mist px-2 py-0.5 text-xs font-bold text-brand/80 md:inline-block">
           /
         </kbd>
       )}
@@ -137,13 +137,13 @@ export default function SearchBar({ value, onChange, suggestions, onOpen }) {
             setActive(-1);
             inputRef.current?.focus();
           }}
-          className="absolute end-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-ink/70 transition hover:bg-silver/40 hover:text-ink">
+          className="absolute end-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-brand/80 transition hover:bg-mist hover:text-brand">
           <Icon name="close" className="size-5" />
         </button>
       )}
 
       <ul id={SEARCH_LIST_ID} role="listbox" aria-label="اقتراحات البحث" hidden={!listOpen}
-        className="absolute inset-x-0 top-full z-30 mt-2 max-h-[60vh] overflow-y-auto rounded-xl border border-silver bg-white p-2 shadow-float">
+        className="absolute inset-x-0 top-full z-30 mt-2 max-h-[60vh] overflow-y-auto rounded-xl border border-brand/15 bg-white p-2 shadow-float">
         {listOpen && suggestions.map((s, i) => {
           const nameHit = s.matches.find((m) => m.field === 'name');
           const catHit = s.matches.find((m) => m.field === 'category');
@@ -154,12 +154,12 @@ export default function SearchBar({ value, onChange, suggestions, onOpen }) {
             <li key={s.product.id} id={optionId(i)} role="option" aria-selected={on}
               onClick={() => choose(s.product)}
               onPointerEnter={() => setActive(i)}
-              className={`min-h-[44px] cursor-pointer rounded-lg px-3 py-2.5 ${on ? 'bg-royal text-paper' : 'hover:bg-silver/40'}`}>
+              className={`min-h-[44px] cursor-pointer rounded-lg px-3 py-2.5 ${on ? 'bg-brand text-white' : 'hover:bg-mist'}`}>
               <span className="block font-bold">
                 <Marked text={s.product.name} ranges={nameHit?.ranges} />
               </span>
               <span className="mt-1 flex flex-wrap items-center gap-2 text-xs">
-                <span className={`rounded-full px-2 py-0.5 font-bold ${on ? 'bg-paper text-royal' : 'bg-ink text-paper'}`}>
+                <span className={`rounded-full px-2 py-0.5 font-bold ${on ? 'bg-white text-brand' : 'bg-brand text-white'}`}>
                   <Marked text={catHit?.text ?? s.categoryName ?? ''} ranges={catHit?.ranges} />
                 </span>
               </span>

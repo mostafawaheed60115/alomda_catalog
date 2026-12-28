@@ -1,31 +1,27 @@
 import { memo } from 'react';
+import inlineColor from '../assets/brand/logo-inline-color.svg';
+import inlineReverse from '../assets/brand/logo-inline-reverse.svg';
+import primaryReverse from '../assets/brand/logo-primary-reverse.svg';
+
+// Outlined vector masters from the identity pack (New Identity/01 Logo), cropped tight for the web.
+// ratio = viewBox width / height, so the image box is reserved before the file loads (no layout shift).
+const SOURCES = {
+  inline: { color: inlineColor, reverse: inlineReverse, ratio: 4.4421 },
+  primary: { reverse: primaryReverse, ratio: 2.8295 },
+};
 
 /**
- * Al-Omda emblem, shipped as a PNG plate (public/logo-mark.png) cut from the owner's artwork.
- * The gold stays as supplied, so the plate needs a dark surface behind it.
+ * ALOMDA logo. `variant` inline (header) | primary (footer); `light` = for brand-coloured backgrounds.
+ * Vite fingerprints the files under /assets/, so they are cached for a year (public/_headers).
  */
-export const LogoMark = memo(function LogoMark({ size = 52 }) {
+function Logo({ variant = 'inline', light = false, height = 44, className = '' }) {
+  const src = SOURCES[variant];
+  const url = light || !src.color ? src.reverse : src.color;
   return (
-    <img
-      src="/logo-mark.png"
-      width={size}
-      height={size}
-      alt="شعار العمدة"
-      decoding="async"
-      className="shrink-0"
-    />
-  );
-});
-
-/** `light` = for dark backgrounds (text in paper/silver). */
-export default function Logo({ size = 52, light = false }) {
-  return (
-    <span className="inline-flex items-center gap-3">
-      <LogoMark size={size} />
-      <span className="grid leading-tight">
-        <strong className={`text-xl font-bold sm:text-2xl ${light ? 'text-paper' : 'text-ink'}`}>العمدة</strong>
-        <small className={`text-xs ${light ? 'text-silver' : 'text-ink/70'}`}>للديكور ومواد البناء</small>
-      </span>
-    </span>
+    <img src={url} alt="العمدة للديكور ومواد البناء" height={height} width={Math.round(height * src.ratio)}
+      decoding="async" className={`block max-w-full shrink-0 object-contain ${className}`}
+      style={{ height, width: 'auto' }} />
   );
 }
+
+export default memo(Logo);

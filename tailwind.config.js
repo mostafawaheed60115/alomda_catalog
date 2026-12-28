@@ -2,58 +2,60 @@ import plugin from 'tailwindcss/plugin';
 import tailwind3d from 'tailwindcss-3d'; // rotate-x/y, translate-z, perspective, transform-style-3d
 
 /**
- * Palette. Source of truth: public/logo.png and the brand tokens below.
- *   royal       #0010A4  brand blue (logo)
- *   royal.deep  #000B75  darker shade of royal, used for 3D button edges
- *   paper       #F6F6F6  page background (brand)
- *   silver      #BEBDBA  borders and muted surfaces (brand)
- *   ink         #1E1E1E  text and dark bands (brand)
- *   gold        #C9A556  sampled from logo.png: #c9a556 (mean of the gold pixels).
- *                        Accent only: on ink or royal, never as text on paper.
- *   white       Tailwind neutral #FFFFFF, used for card surfaces (not a hue).
+ * New ALOMDA identity (docs/STRUCTURE.md). Brand palette, five hues only:
+ *   brand   #085159  deep teal   structure: header text, bands, buttons
+ *   sea     #61888C  slate teal  secondary: borders, icons, large text only (3.9:1 on white)
+ *   gold    #D99C2B  amber gold  accent: rafter lines, numbers, the primary CTA
+ *   sand    #D9B471  sand gold   soft accent: hairlines, dividers, large labels on brand
+ *   mist    #F2F2F2  light grey  page and alternate section background
+ *   white   neutral card surface (not a hue)
  *
- * Tints (opacity mixes of the colours above, no new hues):
- *   tint of royal:  royal/10 (chips, selected rows), royal/20 (focus halo)
- *   tint of silver: silver/25 (alternate section band), silver/60 (hairlines)
- *   tint of ink:    ink/70 (muted text), ink/95 (sticky header)
- *   tint of paper:  paper/10 and paper/25 (outlines on royal or ink), paper/95 (sticky toolbar)
- *   tint of gold:   gold/10 (glow on ink)
+ * Shades and tints (flagged: lighter/darker breaths of a brand colour, no new hues):
+ *   brand.deep  #063E44  shade of brand (78%): dark bands, 3D button edges
+ *   brand.ink   #042E33  shade of brand (57%): text on gold buttons (5.3:1, AA)
+ *   gold.deep   #A8771F  shade of gold (77%): gold button edge
+ *   opacity mixes: brand/80 muted text (5.3:1 on white), brand/10 chips, white/80 muted text on brand
+ *
+ * Contrast notes: white on brand 8.6:1, brand on mist 8.0:1. Gold and sand on brand are
+ * 3.3:1 and 4.1:1, so on brand they are used for large text, numbers and lines only.
  */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        royal: { DEFAULT: '#0010A4', deep: '#000B75' },
-        paper: '#F6F6F6',
-        silver: '#BEBDBA',
-        ink: '#1E1E1E',
-        gold: '#C9A556',
+        brand: { DEFAULT: '#085159', deep: '#063E44', ink: '#042E33' },
+        sea: '#61888C',
+        gold: { DEFAULT: '#D99C2B', deep: '#A8771F' },
+        sand: '#D9B471',
+        mist: '#F2F2F2',
       },
       fontFamily: { sans: ['Cairo', 'Tahoma', 'sans-serif'] },
       boxShadow: {
-        // "Extruded" edges: a solid offset shadow reads as the thickness of a 3D slab.
-        'edge-royal': '0 6px 0 #000B75, 0 14px 22px -6px rgb(0 16 164 / .45)',
-        'edge-royal-sm': '0 2px 0 #000B75',
-        'edge-gold': '0 6px 0 #1E1E1E, 0 14px 22px -6px rgb(201 165 86 / .45)',
-        'edge-gold-sm': '0 2px 0 #1E1E1E',
-        'edge-ink': '0 6px 0 #000000, 0 14px 22px -6px rgb(30 30 30 / .45)',
-        'edge-ink-sm': '0 2px 0 #000000',
-        'edge-paper': '0 6px 0 #BEBDBA, 0 14px 22px -6px rgb(30 30 30 / .25)',
-        'edge-paper-sm': '0 2px 0 #BEBDBA',
+        // "Extruded" edges: a solid offset shadow reads as the thickness of a slab.
+        'edge-brand': '0 5px 0 #063E44, 0 12px 20px -6px rgb(8 81 89 / .45)',
+        'edge-brand-sm': '0 2px 0 #063E44',
+        'edge-gold': '0 5px 0 #A8771F, 0 12px 20px -6px rgb(217 156 43 / .45)',
+        'edge-gold-sm': '0 2px 0 #A8771F',
+        'edge-deep': '0 5px 0 #042E33, 0 12px 20px -6px rgb(4 46 51 / .45)',
+        'edge-deep-sm': '0 2px 0 #042E33',
+        'edge-white': '0 5px 0 rgb(8 81 89 / .22), 0 12px 20px -6px rgb(8 81 89 / .25)',
+        'edge-white-sm': '0 2px 0 rgb(8 81 89 / .22)',
         // Card depth: a soft resting shadow that grows on hover.
-        float: '0 28px 40px -22px rgb(0 16 164 / .35), 0 10px 16px -8px rgb(30 30 30 / .22)',
-        'float-lg': '0 44px 60px -28px rgb(0 16 164 / .5), 0 16px 24px -10px rgb(30 30 30 / .3)',
+        float: '0 24px 38px -22px rgb(8 81 89 / .38), 0 8px 14px -8px rgb(8 81 89 / .18)',
+        'float-lg': '0 40px 56px -28px rgb(8 81 89 / .5), 0 14px 22px -10px rgb(8 81 89 / .25)',
       },
     },
   },
   plugins: [
     tailwind3d,
-    // Brand shapes taken from the palette artwork (chamfered top-start / bottom-end corners).
+    // Brand shapes: the logo's 45-degree roof pitch as chamfered corners.
     plugin(({ addUtilities }) => {
       addUtilities({
-        '.clip-pillar': { 'clip-path': 'polygon(0 22%, 45% 0, 100% 0, 100% 78%, 55% 100%, 0 100%)' },
         '.clip-chip': { 'clip-path': 'polygon(0 0, 100% 0, 100% 70%, 88% 100%, 0 100%)' },
+        // bottom-start corner cut at 45 degrees (start = right in RTL)
+        '.clip-roof': { 'clip-path': 'polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)' },
+        '.clip-roof-lg': { 'clip-path': 'polygon(0 0, 100% 0, 100% calc(100% - 56px), calc(100% - 56px) 100%, 0 100%)' },
       });
     }),
   ],

@@ -2,8 +2,11 @@ import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
+import Decor from './components/Decor';
+import Building from './components/Building';
 import Categories from './components/Categories';
 import Products from './components/Products';
+import Why from './components/Why';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { useCatalog } from './hooks/useCatalog';
@@ -12,6 +15,10 @@ import { descendantIds } from './utils';
 // Loaded only when a product is opened.
 const ProductDialog = lazy(() => import('./components/ProductDialog'));
 
+/**
+ * Page order follows the new brochure structure (docs/STRUCTURE.md):
+ * hero -> 01 about -> 02 modern decor -> 03 building solutions -> catalog -> 04 why ALOMDA -> 05 branches.
+ */
 export default function App() {
   const { data, loading, offline } = useCatalog();
   const { categories, products, features } = data;
@@ -45,7 +52,7 @@ export default function App() {
     <div className="pb-20 md:pb-0">
       <Header loading={loading} />
       {offline && (
-        <p role="status" className="bg-ink px-4 py-2 text-center text-sm font-semibold text-paper">
+        <p role="status" className="bg-brand-deep px-4 py-2 text-center text-sm font-semibold text-white">
           تعذر تحديث الكتالوج الآن، نعرض آخر نسخة محفوظة.
         </p>
       )}
@@ -53,9 +60,12 @@ export default function App() {
       <main>
         <Hero categoryCount={roots.length} productCount={products.length} featured={featured} onOpen={openProduct} />
         <About />
+        <Decor />
+        <Building categories={categories} onSelect={selectCategory} />
         <Categories categories={roots} counts={counts} activeId={categoryId} onSelect={selectCategory} />
         <Products categories={categories} products={products} features={features} counts={counts}
           categoryId={categoryId} onCategory={selectCategory} onOpen={openProduct} />
+        <Why />
         <Contact />
       </main>
 
