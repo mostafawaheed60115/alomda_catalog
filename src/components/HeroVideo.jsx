@@ -113,7 +113,7 @@ export default function HeroVideo({ src, poster, className = '' }) {
   return (
     <div
       ref={boxRef}
-      className={`absolute inset-0 overflow-hidden rounded-3xl bg-brand-deep ring-2 ring-sand/60 ${className}`}
+      className={`absolute inset-0 overflow-hidden rounded-3xl bg-brand-deep ring-1 ring-white/10 ${className}`}
     >
       <video
         ref={videoRef}

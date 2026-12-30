@@ -36,33 +36,6 @@ export function Reveal({ as: Tag = 'div', effect = 'rise', delay = 0, className 
   );
 }
 
-/**
- * A real CSS 3D cube (6 faces). `faces` = up to 6 nodes; missing faces get the brand tile.
- * `size` in px. Spins slowly; the parent's --px/--py (useParallax) tilts it toward the pointer.
- */
-export function Cube3D({ size = 120, faces = [], className = '', spin = true }) {
-  const half = size / 2;
-  const T = [
-    `translateZ(${half}px)`,
-    `rotateY(180deg) translateZ(${half}px)`,
-    `rotateY(90deg) translateZ(${half}px)`,
-    `rotateY(-90deg) translateZ(${half}px)`,
-    `rotateX(90deg) translateZ(${half}px)`,
-    `rotateX(-90deg) translateZ(${half}px)`,
-  ];
-  return (
-    <div aria-hidden="true" className={`cube-scene ${className}`} style={{ width: size, height: size }}>
-      <div className={`cube ${spin ? 'cube-spin' : ''}`}>
-        {T.map((transform, i) => (
-          <div key={transform} className="cube-face" style={{ transform }}>
-            {faces[i] ?? <span className="cube-face-tile" />}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /** Thin gold bar at the very top that fills as the page scrolls. Writes a CSS var, no re-render. */
 export function ScrollProgress() {
   const ref = useRef(null);
@@ -89,13 +62,13 @@ export function ScrollProgress() {
 
 // Contrast: white on brand 8.6:1, brand-ink on gold 5.3:1, brand on white 8.6:1, white on brand-deep 10.7:1.
 const VARIANTS = {
-  brand: 'bg-brand text-white shadow-edge-brand hover:shadow-edge-brand active:shadow-edge-brand-sm',
-  // The one primary action per view: gold with brand-ink text.
-  gold: 'btn-shine bg-gold text-brand-ink shadow-edge-gold hover:shadow-edge-gold active:shadow-edge-gold-sm',
-  deep: 'bg-brand-deep text-white shadow-edge-deep hover:shadow-edge-deep active:shadow-edge-deep-sm',
-  white: 'bg-white text-brand shadow-edge-white hover:shadow-edge-white active:shadow-edge-white-sm',
-  // Secondary action on brand bands.
-  outline: 'bg-white/5 text-white ring-1 ring-white/45 backdrop-blur hover:bg-white/15',
+  brand: 'bg-gradient-to-b from-brand to-brand-deep text-white shadow-btn-brand active:shadow-btn-brand-press',
+  // The one primary action per view: gold leaf with brand-ink text (5.3:1 or more across the gradient's middle).
+  gold: 'btn-shine bg-foil text-brand-ink shadow-btn-gold active:shadow-btn-gold-press',
+  deep: 'bg-gradient-to-b from-brand-deep to-brand-ink text-white shadow-btn-deep active:shadow-btn-deep-press',
+  white: 'bg-white text-brand ring-1 ring-sand/70 shadow-btn-white active:shadow-btn-white-press',
+  // Secondary action on brand bands: a sand hairline.
+  outline: 'bg-white/5 text-white ring-1 ring-sand/60 backdrop-blur hover:bg-white/10 hover:ring-sand',
 };
 
 /** Extruded button: lifts on hover, presses down on click. Renders <a> when `href` is set. min-h keeps a 44px tap target. */

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import SectionTitle from './SectionTitle';
 import { Icon } from './Icons';
 import { Reveal, Tilt } from './ui3d';
+import { GoldCorners, SilkLines } from './Luxe';
 import { BUILDING } from '../config/content';
 import trowel from '../assets/brand/build-trowel.webp';
 
@@ -11,10 +12,10 @@ const key = (s) => s.toLowerCase().replace(/\s+/g, '');
 
 /** One brand plate. A button when the catalog has that brand (filters the product list), else a label. */
 function BrandPlate({ name, id, onSelect, className = '' }) {
-  const cls = `grid min-h-[64px] w-full place-items-center rounded-2xl px-3 text-sm font-extrabold tracking-wide ${className}`;
+  const cls = `gold-border relative grid min-h-[64px] w-full place-items-center rounded-2xl px-3 font-display text-sm font-semibold tracking-[.18em] ${className}`;
   return id ? (
     <button type="button" onClick={() => onSelect(id)} dir="ltr" aria-label={`عرض منتجات ${name}`}
-      className={`${cls} transition hover:bg-white hover:text-brand`}>
+      className={`${cls} transition duration-300 hover:bg-white hover:text-brand`}>
       {name}
     </button>
   ) : (
@@ -23,7 +24,7 @@ function BrandPlate({ name, id, onSelect, className = '' }) {
 }
 
 /**
- * Building & finishing solutions (white band) + the brands as a slowly turning 3D ring.
+ * Building & finishing solutions (pearl band) + the brands as a slowly turning 3D ring on velvet.
  * The ring pauses on hover or keyboard focus. Phones and reduced motion get a flat grid instead.
  */
 export default function Building({ categories, onSelect }) {
@@ -34,57 +35,62 @@ export default function Building({ categories, onSelect }) {
   const n = BUILDING.brands.length;
 
   return (
-    <section id="building" aria-labelledby="building-title" className="relative scroll-mt-24 overflow-hidden bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
-        <div className="grid gap-14 md:grid-cols-2 md:items-center">
+    <section id="building" aria-labelledby="building-title" className="bg-pearl relative scroll-mt-24 overflow-hidden">
+      <div className="mx-auto max-w-6xl px-4 py-24 md:py-32">
+        <div className="grid gap-16 md:grid-cols-2 md:items-center">
           <div>
-            <SectionTitle id="building-title" no="03" title="مواد البناء والتشطيب" en="BUILDING SOLUTIONS" lead={BUILDING.title} className="mb-6" />
-            <ul className="grid gap-3">
+            <SectionTitle id="building-title" no="03" title="مواد البناء والتشطيب" en="BUILDING SOLUTIONS" lead={BUILDING.title} className="mb-8" />
+            {/* rows ruled by gold hairlines instead of boxes */}
+            <ul className="divide-y divide-sand/40 border-y border-sand/40">
               {BUILDING.items.map((it, i) => (
                 <Reveal as="li" key={it.text} effect="side" delay={i * 90}>
-                  <div className="group flex items-center gap-4 rounded-2xl bg-mist p-3 ring-1 ring-brand/10 transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-float [perspective:600px]">
-                    {/* icon block flips a little on hover, like turning a tile in the hand */}
-                    <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-edge-brand transition-transform duration-500 group-hover:[transform:rotateY(180deg)]">
-                      <Icon name={it.icon} className="size-6 transition-transform duration-500 group-hover:[transform:rotateY(180deg)]" />
+                  <div className="group flex items-center gap-4 py-3.5 transition duration-300 hover:-translate-x-1.5 [perspective:600px]">
+                    {/* gold ring medallion; it turns like a coin and fills teal on hover */}
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full text-brand ring-1 ring-gold/70 transition duration-500 group-hover:bg-brand group-hover:text-white group-hover:[transform:rotateY(180deg)]">
+                      <Icon name={it.icon} className="size-5 transition-transform duration-500 group-hover:[transform:rotateY(180deg)]" />
                     </span>
                     <span className="text-lg font-bold">{it.text}</span>
-                    <span aria-hidden="true" className="ms-auto h-8 w-1 rounded-full bg-gold opacity-0 transition group-hover:opacity-100" />
+                    <Icon name="arrow" className="ms-auto size-4 text-gold opacity-0 transition duration-300 group-hover:opacity-100" />
                   </div>
                 </Reveal>
               ))}
             </ul>
           </div>
           <Reveal effect="flip">
-            <Tilt max={8} glare base={{ x: 3, y: 8 }} className="plate-stack rounded-3xl">
+            <Tilt max={7} glare base={{ x: 2, y: 7 }} className="relative rounded-3xl">
+              <span aria-hidden="true" className="absolute inset-0 rounded-3xl border border-gold/60 [transform:translate3d(-18px,18px,-40px)]" />
               <img src={trowel} alt="يد تفرد مونة اللصق بالمحارة على حائط" width="1100" height="619" loading="lazy" decoding="async"
-                className="relative aspect-[16/10] w-full rounded-3xl object-cover shadow-float-lg [clip-path:polygon(56px_0,100%_0,100%_100%,0_100%,0_56px)]" />
+                className="relative aspect-[16/10] w-full rounded-3xl object-cover shadow-lux" />
+              <GoldCorners className="inset-3 [transform:translateZ(30px)]" />
             </Tilt>
           </Reveal>
         </div>
 
-        <Reveal effect="tilt" className="on-dark tile-texture relative mt-20 overflow-hidden rounded-[2rem] bg-brand px-6 py-10 text-white shadow-float-lg sm:px-10">
-          <div aria-hidden="true" className="orb -end-20 -top-20 size-72 bg-gold/20" />
-          <p className="relative text-center text-lg font-bold text-white/85">{BUILDING.brandsIntro}</p>
+        <Reveal effect="tilt" className="on-dark bg-velvet relative mt-24 overflow-hidden rounded-[2rem] px-6 py-12 text-white shadow-lux sm:px-10">
+          <SilkLines lines={7} flip className="inset-0 size-full opacity-70" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[1.5rem] border border-sand/25" />
+          <p dir="ltr" className="relative text-center font-display text-[.7rem] font-semibold uppercase tracking-[.4em] text-white/70">Trusted Brands</p>
+          <p className="relative mt-2 text-center text-xl font-extrabold">{BUILDING.brandsIntro}</p>
 
           {/* 3D ring: md+ with motion allowed */}
           <div className="ring-scene relative mt-8 hidden h-48 items-center justify-center md:flex motion-reduce:!hidden">
-            <ul className="ring-track h-16 w-44" style={{ '--n': n, '--r': '260px' }}>
+            <ul className="ring-track h-16 w-44" style={{ '--n': n, '--r': '270px' }}>
               {BUILDING.brands.map((b, i) => (
                 <li key={b} className="ring-item [backface-visibility:hidden]" style={{ '--i': i }}>
                   <BrandPlate name={b} id={byBrand[b]} onSelect={onSelect}
-                    className="h-full bg-white/10 text-base text-white shadow-[inset_0_1px_0_rgb(255_255_255/.3),0_14px_24px_-14px_rgb(4_46_51/.9)] ring-1 ring-sand/60" />
+                    className="h-full bg-white/10 text-white shadow-[inset_0_1px_0_rgb(255_255_255/.25),0_16px_26px_-14px_rgb(4_46_51/.9)]" />
                 </li>
               ))}
             </ul>
-            {/* floor reflection */}
-            <span aria-hidden="true" className="absolute bottom-0 h-6 w-2/3 rounded-[50%] bg-brand-ink/50 blur-xl" />
+            {/* floor light under the ring */}
+            <span aria-hidden="true" className="absolute bottom-0 h-8 w-2/3 rounded-[50%] bg-gold/15 blur-2xl" />
           </div>
 
           {/* flat grid: phones, or reduced motion */}
-          <ul className="relative mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:hidden motion-reduce:!grid">
+          <ul className="relative mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:hidden motion-reduce:!grid">
             {BUILDING.brands.map((b) => (
               <li key={b}>
-                <BrandPlate name={b} id={byBrand[b]} onSelect={onSelect} className="bg-white/10 ring-1 ring-sand/50" />
+                <BrandPlate name={b} id={byBrand[b]} onSelect={onSelect} className="bg-white/10" />
               </li>
             ))}
           </ul>

@@ -42,8 +42,8 @@ const CategoryTile = memo(function CategoryTile({ category, count, active, onSel
 export default function Categories({ categories, counts, activeId, onSelect }) {
   if (!categories.length) return null;
   return (
-    <section id="categories" aria-labelledby="cat-title" className="scroll-mt-24 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-16">
+    <section id="categories" aria-labelledby="cat-title" className="bg-pearl scroll-mt-24">
+      <div className="mx-auto max-w-6xl px-4 py-24">
         <SectionTitle id="cat-title" title="تصنيفات منتجاتنا" en="OUR CATALOG" lead="كل ما تحتاجه لمشروعك"
           hint="اضغط على أي قسم لعرض منتجاته." />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

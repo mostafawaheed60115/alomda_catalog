@@ -1,29 +1,33 @@
 import { Reveal } from './ui3d';
 
 /**
- * Shared section heading from the brochure: number + gold rafter tick, Arabic title,
- * spaced English label, and an optional lead line. Rises into view in 3D; a gold line draws under the title.
- * tone 'dark' is for brand bands (white title, sand label).
+ * Shared section heading, editorial style: a large outlined gold numeral as a watermark,
+ * a fine English eyebrow with a gold hairline, the Arabic title, a gold-leaf line that draws itself,
+ * and an optional lead line. Rises into view in 3D.
+ * tone 'dark' is for brand bands (white title, sand strokes).
  */
 export default function SectionTitle({ no, title, en, lead, hint, id, tone = 'light', className = 'mb-10' }) {
   const dark = tone === 'dark';
   return (
-    <Reveal effect="tilt" className={className}>
+    <Reveal effect="tilt" className={`relative ${className}`}>
       {no && (
-        // LTR row pushed to the right edge, like the brochure: "01" then the rafter tick.
-        // Decorative (aria-hidden): gold on white is below 4.5:1, and the title carries the meaning.
-        <span aria-hidden="true" className="mb-2 flex items-center justify-end gap-2 text-xs font-extrabold tracking-[.28em] text-gold" dir="ltr">
+        // Decorative watermark (aria-hidden): the title carries the meaning.
+        // No dir="ltr" here: logical `end` follows the element's own direction, and RTL end = the empty left side.
+        <span aria-hidden="true"
+          className={`num-outline pointer-events-none absolute -top-10 end-0 select-none font-display text-[5.5rem] font-semibold leading-none sm:-top-14 sm:text-[8rem] ${dark ? 'num-outline-dark' : ''}`}>
           {no}
-          <span aria-hidden="true" className="rafter-tick" />
         </span>
       )}
-      <h2 id={id} className={`text-3xl font-black leading-tight sm:text-4xl lg:text-[2.75rem] ${dark ? 'text-white' : 'text-brand'}`}>{title}</h2>
-      <span aria-hidden="true" className="draw-line mt-3 block h-1 w-28 rounded-full bg-gradient-to-l from-gold to-sand" />
       {en && (
-        <p dir="ltr" className={`mt-2 text-end text-xs font-bold tracking-[.32em] ${dark ? 'text-white/80' : 'text-brand/80'}`}>{en}</p>
+        <p dir="ltr" className={`relative flex items-center justify-end gap-3 font-display text-[.72rem] font-semibold uppercase tracking-[.38em] ${dark ? 'text-white/80' : 'text-brand/80'}`}>
+          {en}
+          <span aria-hidden="true" className="h-px w-10 bg-gradient-to-l from-transparent to-gold" />
+        </p>
       )}
-      {lead && <p className={`mt-4 text-lg font-extrabold leading-relaxed ${dark ? 'text-white' : 'text-brand'}`}>{lead}</p>}
-      {hint && <p className={`mt-2 ${dark ? 'text-white/80' : 'text-brand/80'}`}>{hint}</p>}
+      <h2 id={id} className={`relative mt-3 text-3xl font-black leading-tight sm:text-4xl lg:text-[2.8rem] ${dark ? 'text-white' : 'text-brand'}`}>{title}</h2>
+      <span aria-hidden="true" className="draw-line bg-foil mt-4 block h-[3px] w-24 rounded-full" />
+      {lead && <p className={`relative mt-5 text-lg font-extrabold leading-relaxed ${dark ? 'text-white' : 'text-brand'}`}>{lead}</p>}
+      {hint && <p className={`relative mt-2 leading-relaxed ${dark ? 'text-white/80' : 'text-brand/80'}`}>{hint}</p>}
     </Reveal>
   );
 }

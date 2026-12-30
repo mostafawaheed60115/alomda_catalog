@@ -7,9 +7,9 @@ import { CLOSING, TAGLINE_EN } from '../config/content';
 export default function Footer() {
   return (
     <>
-      <footer className="on-dark tile-texture relative bg-brand-deep pb-24 text-white/80 md:pb-0">
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gold" />
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.2fr_1fr_1fr]">
+      <footer className="on-dark bg-velvet-deep relative overflow-hidden pb-24 text-white/80 md:pb-0">
+        <span aria-hidden="true" className="hairline absolute inset-x-0 top-0 h-px" />
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-10 pt-16 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
             <Logo variant="primary" light height={84} />
             <p className="mt-5 text-lg font-black text-white">{CLOSING}</p>
@@ -36,16 +36,22 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-white/10">
+        {/* large outlined wordmark, the signature at the bottom of the page (decorative). In flow, so it never
+            sits under the text; its baseline rests on the copyright rule. */}
+        <p aria-hidden="true" dir="ltr"
+          className="num-outline num-outline-dark pointer-events-none -mb-[.06em] select-none whitespace-nowrap text-center font-display text-[17vw] font-semibold leading-[.8] tracking-[.12em] md:text-[12.5rem]">
+          ALOMDA
+        </p>
+        <div className="relative border-t border-sand/25">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs">
             <p>© {new Date().getFullYear()} العمدة للديكور ومواد البناء. جميع الحقوق محفوظة.</p>
-            <p dir="ltr" className="font-bold tracking-[.28em]">{TAGLINE_EN}</p>
+            <p dir="ltr" className="font-display font-semibold tracking-[.32em]">{TAGLINE_EN}</p>
           </div>
         </div>
       </footer>
 
       {/* Mobile quick actions: always one tap away from calling. Both buttons are 44px+ tall. */}
-      <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-3 border-t-2 border-gold bg-white/95 p-3 shadow-[0_-8px_20px_-10px_rgb(8_81_89/.4)] backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-3 border-t border-sand/60 bg-white/90 p-3 shadow-[0_-8px_20px_-10px_rgb(8_81_89/.4)] backdrop-blur-xl md:hidden">
         <Btn3D href={telLink}><Icon name="phone" className="size-4" /> اتصل</Btn3D>
         <Btn3D href={waLink()} target="_blank" rel="noopener noreferrer" variant="gold">
           <Icon name="chat" className="size-4" /> واتساب
