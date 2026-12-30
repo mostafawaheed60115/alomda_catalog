@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Icon } from './Icons';
-import { Tilt } from './ui3d';
+import { Reveal, Tilt } from './ui3d';
 import { productInquiryLink } from '../config/store';
 import { featureList, formatPrice, teaser, usageText } from '../utils';
 
@@ -21,11 +21,11 @@ function ProductCard({ product, categoryName, features, onOpen, view = 'grid', p
   const fallbackText = showText && !usage ? teaser(product.description) : '';
 
   return (
-    <li>
+    <Reveal as="li" effect="zoom">
       {/* Stretched link: the name button's ::after covers the whole card, so a click anywhere opens it.
           The WhatsApp link sits above that layer (z-10). The focus ring shows on the whole card. */}
-      <Tilt max={list ? 5 : 8}
-        className={`relative flex h-full cursor-pointer rounded-2xl bg-white p-3 shadow-float ring-1 ring-brand/10 transition-[transform,box-shadow] duration-200 hover:shadow-float-lg has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand ${
+      <Tilt max={list ? 5 : 10} glare
+        className={`group/card relative flex h-full cursor-pointer rounded-2xl bg-white p-3 shadow-float ring-1 ring-brand/10 transition-[transform,box-shadow] duration-200 hover:shadow-float-lg has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand ${
           list ? 'flex-row items-stretch gap-4' : 'flex-col'
         }`}>
         {/* image well: mist plate so white product photos read as framed */}
@@ -35,7 +35,7 @@ function ProductCard({ product, categoryName, features, onOpen, view = 'grid', p
           {img ? (
             <img src={img.url} alt={img.title || product.name} width="400" height="500"
               loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async"
-              className="h-full w-full object-contain p-3" />
+              className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover/card:scale-110" />
           ) : (
             <span className="grid h-full place-items-center text-sea"><Icon name="box" className="size-12" /></span>
           )}
@@ -91,7 +91,7 @@ function ProductCard({ product, categoryName, features, onOpen, view = 'grid', p
           </div>
         </div>
       </Tilt>
-    </li>
+    </Reveal>
   );
 }
 

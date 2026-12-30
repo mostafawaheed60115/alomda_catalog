@@ -3,7 +3,7 @@ import ProductCard from './ProductCard';
 import SectionTitle from './SectionTitle';
 import SearchBar from './SearchBar';
 import { Icon } from './Icons';
-import { Btn3D } from './ui3d';
+import { Btn3D, Reveal } from './ui3d';
 import { useDebounce } from '../hooks/useDebounce';
 import { descendantIds } from '../utils';
 import { waLink } from '../config/store';
@@ -168,7 +168,7 @@ export default function Products({ categories, products, features, counts, categ
           <div className="space-y-14">
             {groups.map(({ category, items }) => (
               <div key={category.id}>
-                <div className="mb-5 flex items-center justify-between gap-3 border-b-2 border-brand/10 pb-3">
+                <Reveal effect="side" className="mb-5 flex items-center justify-between gap-3 border-b-2 border-brand/10 pb-3">
                   <h3 className="flex items-center gap-3 text-2xl font-black">
                     <span className="h-7 w-2 bg-gold clip-chip" aria-hidden="true" />
                     {category.name}
@@ -180,7 +180,7 @@ export default function Products({ categories, products, features, counts, categ
                       عرض الكل ({items.length}) <Icon name="arrow" className="size-4" />
                     </button>
                   )}
-                </div>
+                </Reveal>
                 <ul className={wrapClass}>
                   {items.slice(0, GROUP_PREVIEW).map((p, i) => (
                     <ProductCard key={p.id} product={p} {...cardProps} priority={i < 2} />

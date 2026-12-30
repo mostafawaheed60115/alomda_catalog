@@ -23,6 +23,9 @@ export function useTilt(max = 8) {
         const y = (clientY - r.top) / r.height - 0.5;
         el.style.setProperty('--ry', `${(x * max).toFixed(2)}deg`);
         el.style.setProperty('--rx', `${(-y * max).toFixed(2)}deg`);
+        // Glare position (percent) for the .tilt-glare highlight layer.
+        el.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`);
+        el.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`);
         el.classList.add('is-active');
       });
     },
