@@ -1,12 +1,12 @@
 import { Icon } from './Icons';
-import { Btn3D } from './ui3d';
+import { Btn3D, Reveal } from './ui3d';
 import SectionTitle from './SectionTitle';
 import { BRANCHES, BRANCH_PHONES, CONTACT, branchMapLink, facebookLink, mailLink, telLink, telOf, waLink } from '../config/store';
 import { CLOSING } from '../config/content';
 
 const Row = ({ icon, label, children }) => (
-  <div className="flex items-start gap-4">
-    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-edge-brand-sm">
+  <div className="group flex items-start gap-4">
+    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-edge-brand-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-6">
       <Icon name={icon} className="size-5" />
     </span>
     <div className="min-w-0">
@@ -26,10 +26,10 @@ export default function Contact() {
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
           {/* two columns on tablets; stacked beside the contact card on desktop so the cards are not stretched empty */}
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            {BRANCHES.map((b) => (
+            {BRANCHES.map((b, i) => (
               // drop-shadow on the item: a clip-path on the card would cut a box-shadow off
-              <li key={b.id} className="drop-shadow-[0_18px_20px_rgba(8,81,89,.16)]">
-                <div className="flex h-full flex-col rounded-3xl bg-white p-6 clip-roof">
+              <Reveal as="li" key={b.id} effect="flip" delay={i * 120} className="drop-shadow-[0_18px_20px_rgba(8,81,89,.16)]">
+                <div className="flex h-full flex-col rounded-3xl bg-white p-6 transition duration-300 clip-roof hover:-translate-y-1">
                   <span className="grid size-12 place-items-center rounded-full bg-gold/15 text-brand">
                     <Icon name="pin" className="size-6" />
                   </span>
@@ -40,11 +40,11 @@ export default function Contact() {
                     افتح الخريطة <Icon name="arrow" className="size-4" />
                   </a>
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ul>
 
-          <div className="grid gap-5 rounded-3xl bg-white p-6 shadow-float ring-1 ring-brand/10 sm:p-8">
+          <Reveal effect="tilt" delay={150} className="grid gap-5 rounded-3xl bg-white p-6 shadow-float-lg ring-1 ring-brand/10 sm:p-8">
             <Row icon="clock" label="مواعيد العمل">{CONTACT.hours}</Row>
             <Row icon="chat" label="واتساب واتصال الكتالوج">
               <a href={telLink} dir="ltr" className="inline-flex min-h-[44px] items-center hover:underline">{CONTACT.phone}</a>
@@ -68,10 +68,10 @@ export default function Contact() {
               </Btn3D>
               <Btn3D href={telLink}><Icon name="phone" className="size-4" /> اتصل الآن</Btn3D>
             </div>
-          </div>
+          </Reveal>
         </div>
 
-        <p className="mt-12 text-center text-2xl font-black sm:text-3xl">{CLOSING}</p>
+        <Reveal as="p" effect="zoom" className="mt-14 text-center text-2xl font-black sm:text-4xl">{CLOSING}</Reveal>
       </div>
     </section>
   );

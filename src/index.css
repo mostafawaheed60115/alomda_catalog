@@ -60,11 +60,137 @@
   /* Focus on dark surfaces: sand reads better than brand on brand. A light card inside a dark band switches back. */
   .on-dark :focus-visible { outline-color: theme('colors.sand'); }
   .on-dark .on-light :focus-visible { outline-color: theme('colors.brand.DEFAULT'); }
+
+  /* ---------- 3D + motion layer (brand palette only; every tint is white or a brand hue at low alpha) ---------- */
+
+  /* Pointer-following light on a tilt surface. Rounded by the parent's radius via inherit. */
+  .tilt-glare {
+    @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .35), transparent 55%);
+    mix-blend-mode: soft-light;
+    transform: translateZ(1px);
+  }
+  .tilt.is-active .tilt-glare { @apply opacity-100; }
+
+  /* Scroll reveals: hidden state only applies before `is-in`, so content never stays hidden after entry. */
+  .reveal { transition: opacity .8s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), transform .9s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
+  .reveal:not(.is-in) { opacity: 0; }
+  .reveal-rise:not(.is-in) { transform: translate3d(0, 36px, 0); }
+  .reveal-tilt:not(.is-in) { transform: perspective(900px) rotateX(18deg) translate3d(0, 40px, -60px); }
+  .reveal-flip:not(.is-in) { transform: perspective(900px) rotateY(-28deg) translate3d(-20px, 0, -80px); }
+  .reveal-zoom:not(.is-in) { transform: perspective(900px) translate3d(0, 0, -140px) scale(.92); }
+  .reveal-side:not(.is-in) { transform: translate3d(48px, 0, 0); }
+  [dir='rtl'] .reveal-side:not(.is-in) { transform: translate3d(-48px, 0, 0); }
+
+  /* Real CSS cube. The scene reads --px/--py from a useParallax ancestor. */
+  .cube-scene { perspective: 900px; }
+  .cube {
+    @apply relative size-full transform-style-3d;
+    transform: rotateX(calc(-18deg + var(--py, 0) * -40deg)) rotateY(calc(32deg + var(--px, 0) * 60deg));
+    transition: transform .4s ease-out;
+  }
+  .cube-spin { animation: cube-spin 18s linear infinite; }
+  .cube-face {
+    @apply absolute inset-0 overflow-hidden rounded-xl ring-1 ring-white/40;
+    backface-visibility: hidden;
+    box-shadow: inset 0 0 30px rgb(4 46 51 / .35);
+  }
+  .cube-face > img { @apply size-full object-cover; }
+  .cube-face-tile { @apply tile-texture block size-full bg-brand; }
+
+  /* Gold page progress bar. */
+  .scroll-progress {
+    @apply pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-gradient-to-l from-gold to-sand;
+    transform-origin: right;
+    transform: scaleX(var(--p, 0));
+  }
+
+  /* Light sweep across the primary gold button. */
+  .btn-shine::after {
+    content: '';
+    @apply pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent);
+    inset-inline-start: -40%;
+    animation: shine 3.6s ease-in-out infinite;
+  }
+
+  /* Gold shimmer on headline accents (gold -> sand -> gold). */
+  .text-shimmer {
+    background: linear-gradient(100deg, theme('colors.gold.DEFAULT') 20%, theme('colors.sand') 40%, #fff 50%, theme('colors.sand') 60%, theme('colors.gold.DEFAULT') 80%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+
+  /* Word-by-word headline entrance. */
+  .word-in { display: inline-block; animation: word-in .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+
+  /* Floating idle motion for decorative 3D objects. */
+  .float-y { animation: float-y 7s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+
+  /* Parallax layer: depth set per element with --depth (px of travel). */
+  .plx {
+    transform: translate3d(calc(var(--px, 0) * var(--depth, 20px)), calc(var(--py, 0) * var(--depth, 20px)), 0);
+    transition: transform .35s ease-out;
+  }
+
+  /* Hero stage: the whole video panel turns toward the pointer. */
+  .stage-3d {
+    @apply transform-style-3d;
+    transform: rotateY(calc(-8deg + var(--px, 0) * 10deg)) rotateX(calc(4deg + var(--py, 0) * -8deg));
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+
+  /* Glass slab (on dark bands). */
+  .glass { @apply bg-white/10 ring-1 ring-white/20 backdrop-blur-md; box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 18px 30px -18px rgb(4 46 51 / .8); }
+
+  /* Soft glowing orbs behind sections (brand hues at low alpha). */
+  .orb { @apply pointer-events-none absolute rounded-full blur-3xl; animation: orb 14s ease-in-out infinite alternate; }
+
+  /* 3D brand ring carousel. --n = item count, --i = index, --r = radius. */
+  .ring-scene { perspective: 1100px; }
+  .ring-track {
+    @apply relative mx-auto transform-style-3d;
+    animation: ring-spin 28s linear infinite;
+  }
+  .ring-scene:hover .ring-track, .ring-scene:focus-within .ring-track { animation-play-state: paused; }
+  .ring-item {
+    @apply absolute inset-0;
+    transform: rotateY(calc(360deg / var(--n) * var(--i))) translateZ(var(--r));
+  }
+
+  /* Stacked photo plates (About / Building). */
+  .plate-stack { @apply relative transform-style-3d; }
+  .plate-stack::before, .plate-stack::after {
+    content: '';
+    @apply absolute inset-0 rounded-3xl;
+  }
+  .plate-stack::before { @apply bg-sand/50; transform: translate3d(-18px, 18px, -40px) rotate(-3deg); }
+  .plate-stack::after { @apply bg-brand; transform: translate3d(-34px, 34px, -80px) rotate(-6deg); }
+
+  /* Underline that draws itself when its .reveal parent enters. */
+  .draw-line { transform: scaleX(0); transform-origin: right; transition: transform 1.2s cubic-bezier(.2,.7,.2,1) .3s; }
+  .is-in .draw-line { transform: scaleX(1); }
+
+  /* Header after scrolling: glassier and slimmer. */
+  .header-scrolled { @apply bg-white/80 shadow-[0_12px_30px_-20px_rgb(8_81_89/.7)]; }
 }
 
 @keyframes load-bar { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+@keyframes cube-spin { from { rotate: y 0deg; } to { rotate: y 360deg; } }
+@keyframes ring-spin { from { transform: rotateY(0deg); } to { transform: rotateY(-360deg); } }
+@keyframes shine { 0%, 60% { inset-inline-start: -40%; } 100% { inset-inline-start: 140%; } }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@keyframes word-in { from { opacity: 0; transform: perspective(600px) rotateX(-70deg) translateY(.4em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes float-y { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0); } 50% { transform: translate3d(0, -14px, 0) rotate(2deg); } }
+@keyframes orb { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(40px, -30px, 0) scale(1.15); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }
-  .tilt { transform: none !important; }
+  .tilt, .stage-3d, .plx { transform: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .text-shimmer { color: theme('colors.gold.DEFAULT'); background: none; }
 }
