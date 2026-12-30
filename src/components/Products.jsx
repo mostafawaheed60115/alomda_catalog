@@ -123,7 +123,7 @@ export default function Products({ categories, products, features, counts, categ
   const cardProps = { features, onOpen, view };
 
   return (
-    <section id="products" aria-labelledby="prod-title" className="tile-texture-brand scroll-mt-[var(--header-h,76px)] bg-mist pb-16 pt-16">
+    <section id="products" aria-labelledby="prod-title" className="bg-ivory scroll-mt-[var(--header-h,76px)] pb-24 pt-24">
       <div className="mx-auto max-w-6xl px-4">
         <SectionTitle id="prod-title" en="PRODUCTS" title={activeName ? `منتجات ${activeName}` : 'كل المنتجات'}
           hint={`${filtered.length} منتج`} />
@@ -168,9 +168,9 @@ export default function Products({ categories, products, features, counts, categ
           <div className="space-y-14">
             {groups.map(({ category, items }) => (
               <div key={category.id}>
-                <Reveal effect="side" className="mb-5 flex items-center justify-between gap-3 border-b-2 border-brand/10 pb-3">
+                <Reveal effect="side" className="mb-6 flex items-center justify-between gap-3 border-b border-sand/50 pb-3">
                   <h3 className="flex items-center gap-3 text-2xl font-black">
-                    <span className="h-7 w-2 bg-gold clip-chip" aria-hidden="true" />
+                    <span className="bg-foil h-8 w-1 rounded-full" aria-hidden="true" />
                     {category.name}
                     <span className="rounded-full bg-brand px-3 py-0.5 text-xs text-white">{items.length}</span>
                   </h3>

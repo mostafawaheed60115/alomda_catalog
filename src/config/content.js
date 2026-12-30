@@ -52,6 +52,12 @@ export const BUILDING = {
   brands: ['CMB', 'DEUTSCH COLOR', 'SAVETO', 'NOVOCHEM', 'SIKA', 'MAPEI'],
 };
 
+// Short material names for the ribbon under the hero (decorative; the full lines are in DECOR and BUILDING).
+export const MARQUEE = [
+  'بديل الرخام', 'بديل الخشب', 'Open Book', 'بارتشن 360°', 'بانوهات الفيوتك', 'استانلس ذهبي وفضي',
+  'أرضيات SPC', 'أبواب مصفحة', 'مواد العزل', 'لواصق البلاط', 'الدهانات',
+];
+
 export const WHY = {
   title: 'لأن اختيار الخامات المناسبة يصنع فرقًا حقيقيًا.',
   items: [

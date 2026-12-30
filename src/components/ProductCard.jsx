@@ -50,7 +50,7 @@ function ProductCard({ product, categoryName, features, onOpen, view = 'grid', p
         {/* no transform here: it would become the containing block of the stretched ::after and shrink its hit area */}
         <div className={`pointer-events-none flex min-w-0 flex-1 flex-col ${list ? 'py-1' : 'px-1 pb-1 pt-4'}`}>
           {/* decorative gold rafter edge: no text on it, so no contrast pair */}
-          <span aria-hidden="true" className="mb-3 block h-1 w-10 rounded-full bg-gold" />
+          <span aria-hidden="true" className="bg-foil mb-3 block h-[3px] w-10 rounded-full" />
           <h3 className="text-lg font-bold leading-snug">
             <button type="button" aria-haspopup="dialog" onClick={() => onOpen(product)}
               className="pointer-events-auto inline-flex min-h-[44px] items-center text-start after:absolute after:inset-0 after:content-['']">

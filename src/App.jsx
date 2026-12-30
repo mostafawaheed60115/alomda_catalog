@@ -9,6 +9,8 @@ import Products from './components/Products';
 import Why from './components/Why';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import { Marquee } from './components/Luxe';
+import { MARQUEE } from './config/content';
 import { useCatalog } from './hooks/useCatalog';
 import { descendantIds } from './utils';
 
@@ -59,6 +61,7 @@ export default function App() {
 
       <main>
         <Hero categoryCount={roots.length} productCount={products.length} featured={featured} onOpen={openProduct} />
+        <Marquee items={MARQUEE} />
         <About />
         <Decor />
         <Building categories={categories} onSelect={selectCategory} />
